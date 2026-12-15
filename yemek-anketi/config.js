@@ -4,7 +4,7 @@
 window.ANKET = {
   // Google Apps Script "Web uygulaması" adresi (KURULUM.md 2. adım).
   // Boş bırakılırsa sayfa DEMO modunda çalışır, cevap kaydetmez.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzMEpkgTD9hZccQR9vR8TghPB8OnshVYJfPRAjqDwwEdTyt77qAh_sQWGuYZVy3M7Vb/exec",
 
   // Sayfada görünen başlıklar
   KURUM: "Fabrika Yemekhanesi",
