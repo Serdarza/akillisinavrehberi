@@ -137,7 +137,7 @@
 (function(){
   const C = window.ANKET;
   const Q = C.SORULAR, N = Q.length, GR = C.GRUPLAR, G = GR.length, YS = C.YERLESKELER;
-  const LEVELS = ['Kötü','Orta','İyi','Çok İyi'];
+  const LEVELS = ['Kritik','Geliştirilmeli','Yeterli','Başarılı'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pct = (a,b) => b ? a/b*100 : 0;
@@ -230,7 +230,7 @@
     const ton = ['ciddi bir memnuniyetsizlik','orta düzeyde ve iyileştirmeye açık bir memnuniyet','genel olarak olumlu bir memnuniyet','yüksek bir memnuniyet'][L-1];
     const nm = q => '“'+esc(q.t.replace(/\?$/,''))+'”';
     const kapsam = flt === 'ALL' ? 'İki yemekhanede' : esc(ad(flt))+'nde';
-    let h = '<p>'+kapsam+' toplam <b>'+f0(A.n)+' kişi</b> ankete katılmıştır'+(flt === 'ALL' ? ' (Fasbat: '+f0(A.byCamp.FASBAT||0)+', Esenyurt: '+f0(A.byCamp.ESENYURT||0)+')' : '')+'. Altı memnuniyet sorusuna verilen cevapların <b>%'+f0(A.score)+'</b>’i “Evet” olup genel durum <b>'+LEVELS[L-1]+'</b> seviyesindedir; bu sonuç '+ton+' olduğunu göstermektedir.</p>';
+    let h = '<p>'+kapsam+' toplam <b>'+f0(A.n)+' kişi</b> ankete katılmıştır'+(flt === 'ALL' ? ' (Fasbat: '+f0(A.byCamp.FASBAT||0)+', Esenyurt: '+f0(A.byCamp.ESENYURT||0)+')' : '')+'. Altı memnuniyet sorusuna verilen cevapların <b>%'+f0(A.score)+'</b>’i “Evet” olup genel durum <b>“'+LEVELS[L-1]+'”</b> olarak değerlendirilmektedir; bu sonuç '+ton+' olduğunu göstermektedir.</p>';
     if (A.n < 30) h += '<p><b>Not:</b> Katılımcı sayısı 30’un altında olduğundan sonuçlar eğilim olarak yorumlanmalıdır.</p>';
     if (strong.length) h += '<p><b>Güçlü yönler:</b> '+strong.map(q => nm(q)+' (%'+f0(q.p)+' Evet)').join(', ')+'.</p>';
     if (urgent.length) h += '<p><b>Öncelikli iyileştirme alanları:</b> '+urgent.map(q => nm(q)+' (katılımcıların %'+f0(100-q.p)+'’i Hayır)').join(', ')+'. Bu konularda çalışanların yarısından fazlası memnun değildir.</p>';
