@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anket Sonuç Raporu</title>
+<script src="config.js"></script>
+<style>
+  :root{
+    --bg:#F4F6F5; --card:#fff; --ink:#16221F; --ink2:#34423E; --muted:#66736F; --line:#E2E7E5; --grid:#EEF1F0;
+    --brand:#0F3D3E; --brand2:#1B5E5A;
+    --l1:#A8322B; --l2:#E8A13A; --l3:#62B27F; --l4:#1E7A4C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hidden{display:none!important}
+  .page{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+  /* Giriş */
+  .login{max-width:380px;margin:12vh auto 0;background:var(--card);border-radius:16px;padding:26px;
+    box-shadow:0 6px 30px rgba(16,34,31,.08)}
+  .login h1{font-size:20px;margin:0 0 4px}
+  input[type=password]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;margin:14px 0 10px}
+  .btn{appearance:none;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:650;
+    padding:11px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid #C9D6D2}
+  .btn.full{width:100%;padding:13px}
+  .err{color:var(--l1);min-height:1.2em;font-size:13px;margin-top:8px}
+  /* Rapor */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:14px}
+  .rhead{background:linear-gradient(150deg,var(--brand),var(--brand2));color:#fff;border-radius:16px;padding:22px 24px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+  .rhead .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .rhead h1{margin:4px 0 0;font-size:22px}
+  .rhead .meta{font-size:12.5px;opacity:.9;text-align:right}
+  .sample{background:#FFF4DE;color:#7A4B00;border:1px dashed #E8A13A;border-radius:10px;padding:8px 12px;margin:12px 0 0;font-size:13px;font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .kpi{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+  .kpi .lab{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:30px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:12px;color:var(--muted)}
+  .card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:18px 20px;margin-bottom:14px;break-inside:avoid}
+  .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{font-size:12px;color:var(--muted);font-weight:500}
+  /* Işık */
+  .light{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:12.5px;white-space:nowrap}
+  .bulbs{display:inline-flex;gap:3px;background:#1E2725;padding:3px 4px;border-radius:99px}
+  .bulbs i{width:10px;height:10px;border-radius:50%;background:#3A4643;display:block}
+  .bulbs i.on.v1{background:var(--l1);box-shadow:0 0 6px var(--l1)} .bulbs i.on.v2{background:var(--l2);box-shadow:0 0 6px var(--l2)}
+  .bulbs i.on.v3{background:var(--l3);box-shadow:0 0 6px var(--l3)} .bulbs i.on.v4{background:var(--l4);box-shadow:0 0 6px var(--l4)}
+  .light.big .bulbs{padding:5px 7px;gap:5px} .light.big .bulbs i{width:18px;height:18px} .light.big{font-size:16px}
+  /* Yığılmış çubuk */
+  .stack{display:flex;height:22px;gap:2px;border-radius:5px;overflow:hidden;background:var(--grid);min-width:120px}
+  .stack span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:650;min-width:0;overflow:hidden;white-space:nowrap}
+  .stack span.v2,.stack span.v3{color:#1A1A1A}
+  .v1bg{background:var(--l1)} .v2bg{background:var(--l2)} .v3bg{background:var(--l3)} .v4bg{background:var(--l4)}
+  .stack.lg{height:34px;border-radius:7px} .stack.lg span{font-size:13px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink2)}
+  .legend b{font-variant-numeric:tabular-nums}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  /* Tablo */
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th{font-size:11.5px;color:var(--muted);text-align:right;font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:9px 6px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:middle}
+  td.q{font-weight:600;color:var(--ink);max-width:240px}
+  td.q small{display:block;color:var(--muted);font-weight:500}
+  td.bar{width:34%}
+  td .pc{font-size:12.5px} td .ct{font-size:11px;color:var(--muted)}
+  .score{font-weight:750;font-size:15px}
+  /* İki sütun */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .rank{list-style:none;margin:0;padding:0}
+  .rank li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--grid)}
+  .rank li:last-child{border:0}
+  .rank .no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+  .rank .t{font-weight:650}
+  .rank .d{font-size:12.5px;color:var(--muted)}
+  /* Günlük */
+  .days{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line);padding-top:16px}
+  .days div{flex:1;background:var(--brand2);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+  .days div em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10.5px;font-style:normal;color:var(--ink2)}
+  .dlab{display:flex;gap:4px;font-size:10px;color:var(--muted);margin-top:4px}
+  .dlab span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+  /* Yorumlar */
+  .comments{columns:2;column-gap:14px}
+  .cm{break-inside:avoid;background:#F7F9F8;border-left:3px solid #C9D6D2;border-radius:6px;padding:8px 10px;margin:0 0 8px;font-size:13px}
+  .eval p{margin:0 0 10px}
+  .eval .callout{background:#EEF6F3;border:1px solid #D3E7DF;border-radius:10px;padding:12px 14px}
+  .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px}
+  @media (max-width:720px){
+    .kpis{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr} .comments{columns:1}
+    td.bar{display:none} th.bar{display:none}
+  }
+  @media print{
+    @page{size:A4;margin:11mm}
+    html,body{background:#fff;font-size:11.5px}
+    .page{max-width:none;padding:0}
+    .toolbar,.noprint{display:none!important}
+    .card,.kpi{border-color:#DADFDD}
+    .kpis{grid-template-columns:repeat(4,1fr)} .two{grid-template-columns:1fr 1fr} .comments{columns:2}
+    td.bar,th.bar{display:table-cell}
+    .pb{break-before:page}
+  }
+</style>
+</head>
+<body>
+
+<div id="v-login" class="login">
+  <h1>Sonuç Raporu</h1>
+  <div style="color:var(--muted);font-size:13px">Bu sayfa yalnızca yetkili kişi içindir.</div>
+  <form id="f">
+    <input type="password" id="pw" placeholder="Rapor şifresi" autocomplete="current-password" required>
+    <button class="btn full" type="submit" id="girbtn">Raporu Göster</button>
+  </form>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="v-report" class="page hidden">
+  <div class="toolbar">
+    <button class="btn ghost" id="b-refresh">↻ Yenile</button>
+    <button class="btn ghost" id="b-csv">Excel (CSV) indir</button>
+    <button class="btn" id="b-pdf">PDF olarak indir</button>
+  </div>
+  <div id="report"></div>
+</div>
+
+<script>
+(function(){
+  const C = window.ANKET;
+  const Q = C.SORULAR, N = Q.length, LBL = C.SECENEKLER;
+  const LEVELS = ['Kötü','Orta','İyi','Çok İyi'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct = (a,b) => b ? a/b*100 : 0;
+  const f0 = x => Math.round(x).toLocaleString('tr-TR');
+  const f1 = x => (Math.round(x*10)/10).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const params = new URLSearchParams(location.search);
+  const DEMO = params.has('demo');
+  let DATA = null;
+
+  // Her soru için kısa iyileştirme önerisi (değerlendirme metninde kullanılır)
+  const ONERI = [
+    'tarif standardı, baharat/tuz dengesi ve aşçı denetimi gözden geçirilmeli',
+    'gramajlar sözleşmedeki değerlere göre kontrol edilmeli, ana yemek ve ekmek miktarı netleştirilmeli',
+    'benmari/ısıtıcı ekipmanları ve yemeğin mutfaktan servise taşınma süresi kontrol edilmeli',
+    'tedarikçi ve malzeme kalitesi denetlenmeli, et/sebze tazeliği için habersiz kontrol yapılmalı',
+    'aylık menü planı çeşitlendirilmeli, tekrar eden yemekler azaltılmalı, alternatif (diyet/sebze) seçenek eklenmeli',
+    'hijyen denetimi sıklaştırılmalı; tepsi, çatal-bıçak ve masa temizliği takip edilmeli',
+    'servis personeline güler yüz ve iletişim konusunda kısa bir bilgilendirme yapılmalı',
+    'yoğun saatlerde servis hattı/personel sayısı artırılmalı, öğle arası vardiyaları kademelendirilmeli',
+    'oturma düzeni, havalandırma ve masa temizliği iyileştirilmeli',
+    'genel memnuniyet düşük; yukarıdaki öncelikli başlıklar firma ile birlikte yazılı bir eylem planına bağlanmalı'
+  ];
+
+  /* ---------------- Veri ---------------- */
+  async function fetchData(key){
+    if (DEMO) return sample();
+    if (!C.SCRIPT_URL) throw new Error('nourl');
+    const r = await fetch(C.SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'report', key})});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'hata');
+    return j;
+  }
+
+  function sample(){
+    // ÖRNEK veri — sadece ?demo=1 ile, rapor üstünde açıkça belirtilir
+    let s = 7; const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+    const bias = [2.9,2.4,2.1,2.7,1.9,3.1,3.2,2.2,2.6,2.5];
+    const rows = [];
+    for (let k=0;k<146;k++){
+      const day = new Date(2026,11,10+Math.floor(rnd()*5)).toISOString().slice(0,10);
+      rows.push({d:day, a: bias.map(b => Math.max(1,Math.min(4,Math.round(b + (rnd()-.5)*2.4))))});
+    }
+    const comments = ['Menüler çok sık tekrar ediyor, haftada iki kez aynı yemek geliyor.','Öğle arasında sıra çok uzun, yemeğe 15 dakika kalıyor.','Yemekler soğuk geliyor, özellikle çorba.','Personel ilgili ve güler yüzlü, teşekkürler.','Salata bar eklenirse çok iyi olur.','Et yemeklerinin porsiyonu az.','Temizlik gayet iyi.','Diyet menü seçeneği olsun.','Tatlı daha sık çıkabilir.','Gece vardiyasında yemek çeşidi çok az.'];
+    return {ok:true, rows, comments};
+  }
+
+  /* ---------------- Hesap ---------------- */
+  function analyze(d){
+    const rows = d.rows, n = rows.length;
+    const qs = Q.map((t,i) => {
+      const c = [0,0,0,0,0]; let sum = 0;
+      rows.forEach(r => { const v = r.a[i]; if (v>=1 && v<=4){ c[v]++; sum += v; } });
+      const m = c[1]+c[2]+c[3]+c[4];
+      const avg = m ? sum/m : 0;
+      const score = m ? (avg-1)/3*100 : 0;
+      return {i, t, c, m, avg, score, neg: pct(c[1]+c[2], m), pos: pct(c[3]+c[4], m)};
+    });
+    const tot = [0,0,0,0,0]; qs.forEach(q => { for(let v=1;v<=4;v++) tot[v]+=q.c[v]; });
+    const all = tot[1]+tot[2]+tot[3]+tot[4];
+    const avg = all ? (tot[1]+2*tot[2]+3*tot[3]+4*tot[4])/all : 0;
+    const score = all ? (avg-1)/3*100 : 0;
+    const days = {}; rows.forEach(r => { days[r.d] = (days[r.d]||0)+1; });
+    const dates = rows.map(r => r.d).sort();
+    return {n, qs, tot, all, avg, score, pos:pct(tot[3]+tot[4],all), neg:pct(tot[1]+tot[2],all),
+      days, first: dates[0], last: dates[dates.length-1], comments: d.comments||[]};
+  }
+  const level = sc => sc < 25 ? 1 : sc < 50 ? 2 : sc < 75 ? 3 : 4;
+
+  /* ---------------- Görsel parçalar ---------------- */
+  function light(sc, big){
+    const L = level(sc);
+    let b = '<span class="bulbs" aria-hidden="true">';
+    for (let v=1; v<=4; v++) b += '<i class="v'+v+(v===L?' on':'')+'"></i>';
+    return '<span class="light'+(big?' big':'')+'">'+b+'</span>'+LEVELS[L-1]+'</span>';
+  }
+  function stack(c, m, lg){
+    let h = '<div class="stack'+(lg?' lg':'')+'">';
+    for (let v=1; v<=4; v++){
+      const p = pct(c[v], m); if (!p) continue;
+      const lab = p >= (lg?6:11) ? f0(p)+'%' : '';
+      h += '<span class="v'+v+' v'+v+'bg" style="flex:'+p+' 1 0" title="'+esc(LBL[v-1])+': '+c[v]+' cevap (%'+f1(p)+')">'+lab+'</span>';
+    }
+    return h + '</div>';
+  }
+  function legend(c, m){
+    return '<div class="legend">' + [1,2,3,4].map(v =>
+      '<span><span class="sw v'+v+'bg"></span>'+esc(LBL[v-1])+': <b>%'+f1(pct(c[v],m))+'</b> ('+f0(c[v])+')</span>').join('') + '</div>';
+  }
+  const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.split('-'); return d+'.'+m+'.'+y; };
+
+  /* ---------------- Değerlendirme metni ---------------- */
+  function evaluation(A){
+    const byScore = A.qs.slice().sort((a,b) => b.score - a.score);
+    const strong = byScore.filter(q => q.score >= 50).slice(0,3);
+    const urgent = A.qs.filter(q => q.neg >= 50).sort((a,b) => b.neg - a.neg);
+    const improve = A.qs.filter(q => q.neg >= 35 && q.neg < 50).sort((a,b) => b.neg - a.neg);
+    const gen = A.qs[N-1];
+    const L = level(A.score);
+    const ton = ['ciddi bir memnuniyetsizlik','orta ve iyileştirmeye açık bir memnuniyet','genel olarak olumlu bir memnuniyet','yüksek bir memnuniyet'][L-1];
+    const name = q => '“'+esc(q.t)+'”';
+    let h = '';
+    h += '<p>Ankete toplam <b>'+f0(A.n)+' kişi</b> katılmıştır. Tüm sorular birlikte değerlendirildiğinde genel memnuniyet skoru <b>%'+f0(A.score)+'</b> olup <b>'+LEVELS[L-1]+'</b> seviyesindedir; bu sonuç çalışanlar arasında '+ton+' olduğunu göstermektedir. Verilen tüm puanların %'+f0(A.pos)+'’i olumlu (İyi / Çok İyi), %'+f0(A.neg)+'’i olumsuz (Kötü / Orta) yöndedir.</p>';
+    if (A.n < 30) h += '<p><b>Not:</b> Katılımcı sayısı 30’un altında olduğundan sonuçlar eğilim olarak yorumlanmalı, kesin hüküm için katılımın artırılması önerilir.</p>';
+    if (strong.length) h += '<p><b>Güçlü yönler:</b> En yüksek puan alan başlıklar '+strong.map(q => name(q)+' (%'+f0(q.score)+')').join(', ')+' olmuştur. Bu alanlardaki mevcut uygulamaların korunması önerilir.</p>';
+    if (urgent.length) h += '<p><b>Acil müdahale gereken alanlar:</b> '+urgent.map(q => name(q)+' (katılımcıların %'+f0(q.neg)+'’i Kötü/Orta)').join(', ')+'. Bu başlıklarda çalışanların yarısından fazlası memnun değildir.</p>';
+    if (improve.length) h += '<p><b>Geliştirilmesi gereken alanlar:</b> '+improve.map(q => name(q)+' (%'+f0(q.neg)+' olumsuz)').join(', ')+'.</p>';
+    if (!urgent.length && !improve.length) h += '<p>Hiçbir başlıkta olumsuz oran %35’i aşmamıştır; hizmet genel olarak dengeli bir performans sergilemektedir.</p>';
+    h += '<p>“Genel memnuniyet” sorusunda skor <b>%'+f0(gen.score)+'</b> ('+LEVELS[level(gen.score)-1]+') olarak ölçülmüştür. ';
+    h += A.comments.length ? 'Katılımcıların <b>'+f0(A.comments.length)+'</b> tanesi yazılı görüş bırakmıştır; yorumlar raporun son bölümündedir.</p>' : 'Yazılı görüş bırakılmamıştır.</p>';
+    const focus = urgent.concat(improve).slice(0,3);
+    const targets = focus.length ? focus : byScore.slice(-2).reverse();
+    h += '<div class="callout"><b>Öneri ve eylem planı:</b><ul style="margin:6px 0 0;padding-left:18px">' +
+      targets.map(q => '<li><b>'+esc(q.t)+':</b> '+ONERI[q.i]+'.</li>').join('') +
+      '<li>Bu başlıklar yemek firmasıyla yapılacak değerlendirme toplantısında yazılı bir eylem planına bağlanmalı ve <b>1–2 ay sonra anket tekrarlanarak</b> değişim ölçülmelidir.</li></ul></div>';
+    return h;
+  }
+
+  /* ---------------- Rapor ---------------- */
+  function render(d){
+    const A = analyze(d);
+    const now = new Date().toLocaleString('tr-TR',{dateStyle:'long', timeStyle:'short'});
+    let h = '';
+    h += '<div class="rhead"><div><div class="k">'+esc(C.KURUM)+' · Sonuç Raporu</div><h1>'+esc(C.BASLIK)+'</h1></div>' +
+         '<div class="meta">Anket dönemi: '+fmtDate(A.first)+' – '+fmtDate(A.last)+'<br>Rapor tarihi: '+esc(now)+'</div></div>';
+    if (DEMO) h += '<div class="sample">⚠ ÖRNEK VERİ — Bu rapor tasarımı göstermek için üretilmiş örnek verilerle hazırlanmıştır, gerçek sonuç değildir.</div>';
+
+    if (!A.n){ $('report').innerHTML = h + '<div class="card" style="margin-top:14px">Henüz hiç cevap yok. Anket linki paylaşıldıktan sonra bu sayfayı yenileyin.</div>'; return; }
+
+    h += '<div class="kpis">' +
+      '<div class="kpi"><div class="lab">Katılımcı sayısı</div><div class="val">'+f0(A.n)+'</div><div class="sub">kişi anketi tamamladı</div></div>' +
+      '<div class="kpi"><div class="lab">Genel memnuniyet skoru</div><div class="val">%'+f0(A.score)+'</div><div class="sub">'+light(A.score)+'</div></div>' +
+      '<div class="kpi"><div class="lab">Olumlu cevap oranı</div><div class="val" style="color:var(--l4)">%'+f0(A.pos)+'</div><div class="sub">İyi + Çok İyi</div></div>' +
+      '<div class="kpi"><div class="lab">Olumsuz cevap oranı</div><div class="val" style="color:var(--l1)">%'+f0(A.neg)+'</div><div class="sub">Kötü + Orta</div></div></div>';
+
+    h += '<div class="card"><h2>Tüm cevapların dağılımı <span class="n">· '+f0(A.all)+' puan</span></h2>'+stack(A.tot, A.all, true)+legend(A.tot, A.all)+'</div>';
+
+    // Soru bazlı tablo
+    h += '<div class="card"><h2>Soru bazında sonuçlar <span class="n">· Skor: 0 (hepsi Kötü) – 100 (hepsi Çok İyi)</span></h2><table><thead><tr><th>Soru</th><th>Durum</th><th class="bar">Dağılım</th>' +
+         LBL.map(l => '<th>'+esc(l)+'</th>').join('') + '<th>Skor</th></tr></thead><tbody>';
+    A.qs.forEach(q => {
+      h += '<tr><td class="q">'+(q.i+1)+'. '+esc(q.t)+'</td><td style="text-align:left">'+light(q.score)+'</td><td class="bar">'+stack(q.c, q.m)+'</td>' +
+        [1,2,3,4].map(v => '<td><div class="pc">%'+f0(pct(q.c[v],q.m))+'</div><div class="ct">'+f0(q.c[v])+' kişi</div></td>').join('') +
+        '<td class="score">%'+f0(q.score)+'</td></tr>';
+    });
+    h += '</tbody></table>' + '<div class="legend" style="margin-top:12px">Işık eşikleri: <span>'+light(10)+' &lt; %25</span><span>'+light(40)+' %25–50</span><span>'+light(60)+' %50–75</span><span>'+light(90)+' ≥ %75</span></div></div>';
+
+    // Öncelik / güçlü
+    const asc = A.qs.slice().sort((a,b) => a.score - b.score);
+    const item = (q,k,col) => '<li><span class="no" style="background:'+col+'">'+k+'</span><div><div class="t">'+esc(q.t)+'</div><div class="d">Skor %'+f0(q.score)+' · %'+f0(q.neg)+' Kötü/Orta · %'+f0(q.pos)+' İyi/Çok İyi</div></div></li>';
+    h += '<div class="two"><div class="card"><h2>🎯 Odaklanılması gereken alanlar</h2><ol class="rank">'+asc.slice(0,3).map((q,k) => item(q,k+1,'var(--l1)')).join('')+'</ol></div>' +
+         '<div class="card"><h2>✅ En güçlü alanlar</h2><ol class="rank">'+asc.slice(-3).reverse().map((q,k) => item(q,k+1,'var(--l4)')).join('')+'</ol></div></div>';
+
+    // Günlük katılım
+    const dk = Object.keys(A.days).sort();
+    if (dk.length > 1){
+      const mx = Math.max.apply(null, dk.map(k => A.days[k]));
+      h += '<div class="card"><h2>Günlere göre katılım</h2><div class="days">'+dk.map(k => '<div style="height:'+(A.days[k]/mx*100)+'%" title="'+fmtDate(k)+': '+A.days[k]+' kişi"><em>'+A.days[k]+'</em></div>').join('')+'</div>' +
+           '<div class="dlab">'+dk.map(k => '<span>'+fmtDate(k).slice(0,5)+'</span>').join('')+'</div></div>';
+    }
+
+    // Değerlendirme
+    h += '<div class="card eval pb"><h2>📝 Genel değerlendirme</h2>'+evaluation(A)+'</div>';
+
+    // Yorumlar
+    if (A.comments.length){
+      h += '<div class="card"><h2>Katılımcı yorumları <span class="n">· '+f0(A.comments.length)+' yorum, rastgele sırada</span></h2><div class="comments">' +
+        A.comments.map(c => '<div class="cm">'+esc(c)+'</div>').join('') + '</div></div>';
+    }
+    h += '<div class="foot">Bu anket anonim olarak yapılmıştır. Ad, soyad, telefon numarası ve IP adresi toplanmamış; cevaplar yalnızca toplu olarak raporlanmıştır.</div>';
+    $('report').innerHTML = h;
+  }
+
+  /* ---------------- CSV ---------------- */
+  function csv(){
+    if (!DATA) return;
+    const A = analyze(DATA);
+    const q = s => '"'+String(s).replace(/"/g,'""')+'"';
+    let out = ['Soru', ...LBL.map(l => l+' (kişi)'), ...LBL.map(l => l+' (%)'), 'Skor (%)', 'Durum'].map(q).join(';')+'\n';
+    A.qs.forEach(x => {
+      out += [q(x.t), ...[1,2,3,4].map(v => x.c[v]), ...[1,2,3,4].map(v => f1(pct(x.c[v],x.m))), f1(x.score), q(LEVELS[level(x.score)-1])].join(';')+'\n';
+    });
+    out += '\n'+q('Katılımcı')+';'+A.n+'\n'+q('Genel skor (%)')+';'+f1(A.score)+'\n\n';
+    out += [q('Gün'), ...Q.map((_,i) => q('S'+(i+1)))].join(';')+'\n';
+    DATA.rows.forEach(r => { out += [r.d, ...r.a].join(';')+'\n'; });
+    if (DATA.comments && DATA.comments.length){ out += '\n'+q('Yorumlar')+'\n'; DATA.comments.forEach(c => out += q(c)+'\n'); }
+    const blob = new Blob(['﻿'+out], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'yemek-anketi-sonuclari.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------------- Akış ---------------- */
+  async function open(key){
+    $('err').textContent=''; $('girbtn').disabled = true; $('girbtn').textContent = 'Yükleniyor…';
+    try{
+      DATA = await fetchData(key);
+      try{ sessionStorage.setItem('ya_key', key); }catch(e){}
+      $('v-login').classList.add('hidden'); $('v-report').classList.remove('hidden');
+      render(DATA);
+    }catch(e){
+      const m = e.message;
+      $('err').textContent = m==='auth' ? 'Şifre hatalı.' : m==='nourl' ? 'config.js içinde SCRIPT_URL tanımlı değil.' : 'Sonuçlar alınamadı, bağlantıyı kontrol edin.';
+    }finally{ $('girbtn').disabled = false; $('girbtn').textContent = 'Raporu Göster'; }
+  }
+  $('f').addEventListener('submit', e => { e.preventDefault(); open($('pw').value); });
+  $('b-pdf').addEventListener('click', () => window.print());
+  $('b-csv').addEventListener('click', csv);
+  $('b-refresh').addEventListener('click', () => { let k=''; try{k=sessionStorage.getItem('ya_key')||'';}catch(e){} open(k); });
+  let saved=''; try{ saved = sessionStorage.getItem('ya_key')||''; }catch(e){}
+  if (DEMO || saved) open(saved);
+})();
+</script>
+</body>
+</html>
