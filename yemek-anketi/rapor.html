@@ -10,7 +10,9 @@
   :root{
     --bg:#F4F5F8; --card:#fff; --ink:#1B1A2E; --ink2:#3B3760; --muted:#6B6785; --line:#E4E2EE; --grid:#EFEEF5;
     --brand:#221C5C; --brand2:#3A3192; --gold:#C79A2E;
-    --l1:#A8322B; --l2:#E8A13A; --l3:#62B27F; --l4:#1E7A4C; --no:#6B6785;
+    --ok:#1E7A4C; --bad:#A8322B; --no:#8A86A0;
+    --l1:#A8322B; --l2:#E8A13A; --l3:#62B27F; --l4:#1E7A4C;
+    --F:#3A3192; --Fs:#EEEDF9; --E:#9A6A12; --Es:#FBF3E2;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -24,87 +26,99 @@
   .btn{appearance:none;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:650;padding:10px 15px;cursor:pointer}
   .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid #CFCBE4}
   .btn.full{width:100%;padding:13px}
-  .err{color:var(--l1);min-height:1.2em;font-size:13px;margin-top:8px}
+  .err{color:var(--bad);min-height:1.2em;font-size:13px;margin-top:8px}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .seg{display:inline-flex;background:#fff;border:1.5px solid #CFCBE4;border-radius:10px;padding:3px;gap:3px}
+  .seg{display:inline-flex;background:#fff;border:1.5px solid #CFCBE4;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
   .seg button{appearance:none;border:0;background:transparent;font:inherit;font-weight:650;color:var(--ink2);padding:7px 14px;border-radius:7px;cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
   .tools{display:flex;gap:8px;flex-wrap:wrap}
+
   .rhead{background:linear-gradient(150deg,var(--brand),var(--brand2));color:#fff;border-radius:16px;padding:20px 24px;
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
   .rhead .l{display:flex;gap:16px;align-items:center}
   .rhead img{width:56px;height:63px;object-fit:cover;border-radius:6px;background:#fff}
   .rhead .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E9CF7A;font-weight:700}
   .rhead h1{margin:3px 0 0;font-size:22px}
-  .rhead .scope{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.12em;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 12px}
   .rhead .meta{font-size:12.5px;opacity:.92;text-align:right}
   .sample{background:#FFF4DE;color:#7A4B00;border:1px dashed #E8A13A;border-radius:10px;padding:8px 12px;margin:12px 0 0;font-size:13px;font-weight:600}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-  .kpi{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
-  .kpi .lab{font-size:12px;color:var(--muted);font-weight:600}
-  .kpi .val{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
-  .kpi .sub{font-size:12px;color:var(--muted)}
-  .card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:18px 20px;margin-bottom:14px;break-inside:avoid}
-  .card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .card h2 .n{font-size:12px;color:var(--muted);font-weight:500}
-  .light{display:inline-flex;align-items:center;gap:7px;font-weight:650;font-size:12.5px;white-space:nowrap}
+
+  .card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:18px 20px;margin:14px 0 0;break-inside:avoid}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .card .desc{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .camp{border-radius:14px;border:1px solid var(--line);background:#fff;overflow:hidden;break-inside:avoid}
+  .camp .top{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+  .camp.FASBAT .top{background:var(--F)} .camp.ESENYURT .top{background:var(--E)}
+  .camp .top b{font-size:17px;letter-spacing:.06em}
+  .camp .top span{font-size:12.5px;opacity:.9}
+  .camp .body{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat .lab{font-size:11.5px;color:var(--muted);font-weight:600}
+  .stat .val{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .camp .line{grid-column:1/-1;font-size:13px;border-top:1px solid var(--grid);padding-top:10px;color:var(--ink2)}
+  .camp .line b{color:var(--ink)}
+
+  .light{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:12.5px;white-space:nowrap}
   .bulbs{display:inline-flex;gap:3px;background:#1E1C2E;padding:3px 4px;border-radius:99px}
   .bulbs i{width:10px;height:10px;border-radius:50%;background:#3A3850;display:block}
   .bulbs i.on.v1{background:var(--l1);box-shadow:0 0 6px var(--l1)} .bulbs i.on.v2{background:var(--l2);box-shadow:0 0 6px var(--l2)}
   .bulbs i.on.v3{background:var(--l3);box-shadow:0 0 6px var(--l3)} .bulbs i.on.v4{background:var(--l4);box-shadow:0 0 6px var(--l4)}
-  .stack{display:flex;height:22px;gap:2px;border-radius:5px;overflow:hidden;background:var(--grid);min-width:120px}
-  .stack span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
-  .ev{background:var(--l4)} .ha{background:var(--l1)} .is{background:var(--l4)} .ist{background:var(--no)}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink2)}
-  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
   table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-  th{font-size:11.5px;color:var(--muted);text-align:right;font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
-  th.l,td.l{text-align:left}
-  td{padding:9px 6px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:middle}
-  td.q{font-weight:600;color:var(--ink);text-align:left;max-width:300px}
-  td.bar{width:30%}
-  .pc{font-size:12.5px;font-weight:650} .ct{font-size:11px;color:var(--muted)}
-  .score{font-weight:800;font-size:15px}
-  .diff.up{color:var(--l4)} .diff.down{color:var(--l1)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .rank{list-style:none;margin:0;padding:0}
-  .rank li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--grid)}
-  .rank li:last-child{border:0}
-  .rank .no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
-  .rank .t{font-weight:650} .rank .d{font-size:12.5px;color:var(--muted)}
-  .hbar{height:16px;background:var(--grid);border-radius:4px;overflow:hidden}
-  .hbar i{display:block;height:100%;background:var(--l4);border-radius:4px}
+  th{font-size:11.5px;color:var(--muted);text-align:left;font-weight:700;padding:7px 8px;border-bottom:1.5px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+  td{padding:10px 8px;border-bottom:1px solid var(--grid);vertical-align:middle}
+  .r{text-align:right}
+  td.q{font-weight:600;color:var(--ink)}
+  .bar{display:flex;height:20px;gap:2px;border-radius:5px;overflow:hidden;background:var(--grid);min-width:150px}
+  .bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+  .bar .y{background:var(--ok)} .bar .n{background:var(--bad)}
+  .pct{font-size:18px;font-weight:800}
+  .cnt{font-size:11.5px;color:var(--muted)}
+  .cmpF{color:var(--F);font-weight:800} .cmpE{color:var(--E);font-weight:800}
+  .better{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+  .better.FASBAT{background:var(--Fs);color:var(--F)} .better.ESENYURT{background:var(--Es);color:var(--E)} .better.eq{background:var(--grid);color:var(--muted)}
+
+  .sec{margin-top:26px}
+  .sec-band{border-radius:14px;padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .sec.FASBAT .sec-band{background:linear-gradient(135deg,#221C5C,var(--F))}
+  .sec.ESENYURT .sec-band{background:linear-gradient(135deg,#5C3F08,var(--E))}
+  .sec-band h2{margin:0;font-size:21px;letter-spacing:.04em}
+  .sec-band .s{font-size:13px;opacity:.92}
+  .sec-band .light{color:#fff;font-size:15px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi .lab{font-size:11.5px;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
   .dishes{display:flex;flex-wrap:wrap;gap:5px}
-  .dish{font-size:12px;background:#F0EEFA;color:var(--brand);border-radius:99px;padding:3px 9px;font-weight:600}
-  .dish b{color:var(--gold);margin-left:3px}
-  .days{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line);padding-top:16px}
-  .days div{flex:1;background:var(--brand2);border-radius:4px 4px 0 0;position:relative;min-height:2px}
-  .days div em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10.5px;font-style:normal;color:var(--ink2)}
-  .dlab{display:flex;gap:4px;font-size:10px;color:var(--muted);margin-top:4px}
-  .dlab span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
-  .log td{padding:6px 5px}
+  .dish{font-size:12.5px;border-radius:99px;padding:3px 10px;font-weight:600;background:var(--grid);color:var(--ink2)}
+  .sec.FASBAT .dish{background:var(--Fs);color:var(--F)} .sec.ESENYURT .dish{background:var(--Es);color:var(--E)}
+  .dish b{margin-left:4px;opacity:.75}
+  .none{color:var(--muted);font-size:12.5px;font-style:italic}
+  .comments{display:grid;gap:8px}
+  .cm{background:#F8F7FC;border-left:3px solid #CFCBE4;border-radius:6px;padding:9px 12px;font-size:13.5px}
+  .sec.FASBAT .cm{border-left-color:var(--F)} .sec.ESENYURT .cm{border-left-color:var(--E)}
+  .verdict{background:#F8F7FC;border-radius:12px;padding:14px 16px;font-size:13.5px}
+  .verdict p{margin:0 0 8px} .verdict p:last-child{margin:0}
+  .verdict ul{margin:6px 0 0;padding-left:18px}
   .cells{display:inline-flex;gap:3px}
   .cells i{width:20px;height:18px;border-radius:4px;display:inline-grid;place-items:center;font-size:10px;font-style:normal;font-weight:800;color:#fff}
-  .tagc{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:2px 8px;background:#F0EEFA;color:var(--brand)}
-  .tagc.ESENYURT{background:#FFF3DA;color:#7A5A0F}
-  .comments{columns:2;column-gap:14px}
-  .cm{break-inside:avoid;background:#F8F7FC;border-left:3px solid #CFCBE4;border-radius:6px;padding:8px 10px;margin:0 0 8px;font-size:13px}
-  .cm .tagc{margin-right:6px}
-  .eval p{margin:0 0 10px}
-  .eval .callout{background:#F0EEFA;border:1px solid #DCD8F2;border-radius:10px;padding:12px 14px}
-  .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px}
+  .cells i.y{background:var(--ok)} .cells i.n{background:var(--bad)}
+  details summary{cursor:pointer;font-weight:700;color:var(--brand2);font-size:14px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px}
   @media (max-width:720px){
-    .kpis{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr} .comments{columns:1}
-    td.bar,th.bar{display:none} .rhead .meta{text-align:left}
+    .sum{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)}
+    .hide-m{display:none} .rhead .meta{text-align:left}
   }
   @media print{
     @page{size:A4;margin:11mm}
     html,body{background:#fff;font-size:11.5px}
     .page{max-width:none;padding:0}
-    .toolbar,.noprint{display:none!important}
-    .kpis{grid-template-columns:repeat(4,1fr)} .two{grid-template-columns:1fr 1fr} .comments{columns:2}
-    td.bar,th.bar{display:table-cell}
-    .pb{break-before:page}
+    .toolbar{display:none!important}
+    .sum{grid-template-columns:1fr 1fr} .kpis{grid-template-columns:repeat(4,1fr)} .hide-m{display:table-cell}
+    .sec{break-before:page;margin-top:0}
+    details summary{list-style:none}
     .card.log{break-inside:auto} .log tr{break-inside:avoid}
   }
 </style>
@@ -123,7 +137,7 @@
 
 <div id="v-report" class="page hidden">
   <div class="toolbar">
-    <div class="seg" id="seg" role="group" aria-label="Yemekhane filtresi"></div>
+    <div class="seg" id="seg" role="group" aria-label="Gösterilecek bölüm"></div>
     <div class="tools">
       <button class="btn ghost" id="b-refresh">↻ Yenile</button>
       <button class="btn ghost" id="b-csv">Excel (CSV)</button>
@@ -145,16 +159,17 @@
   const f1 = x => (Math.round(x*10)/10).toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
   const ad = k => (YS.find(y => y.kod === k) || {ad:k}).ad;
   const kisa = k => k.charAt(0) + k.slice(1).toLocaleLowerCase('tr-TR');
+  const qShort = t => t.replace(/\?$/,'');
   const DEMO = new URLSearchParams(location.search).has('demo');
-  let DATA = null, FILTER = 'ALL';
+  let DATA = null, VIEW = 'ALL';
 
   const ONERI = [
-    'yemekhane personelinin bone, eldiven, önlük kullanımı ve el hijyeni günlük olarak denetlenmeli',
-    'bulaşık yıkama sıcaklığı, deterjan/durulama ve tabldot-çatal-bıçak kurulama süreci kontrol edilmeli',
-    'tarif standardı, baharat-tuz dengesi ve malzeme kalitesi firma ile birlikte gözden geçirilmeli',
-    'aylık menü çeşitlendirilmeli, aynı gün içindeki yemeklerin birbiriyle uyumu (ağır-hafif dengesi) planlanmalı',
-    'gramajlar sözleşmedeki değerlere göre tartılarak kontrol edilmeli, ana yemek ve ekmek miktarı netleştirilmeli',
-    'kullanılan yağın türü, miktarı ve kızartma yağının değiştirilme sıklığı denetlenmeli; yağ oranı azaltılmalı'
+    'yemekhane personelinin bone, eldiven, önlük kullanımı ve el hijyeni günlük denetlenmeli',
+    'bulaşık yıkama sıcaklığı, durulama ve tabldot-çatal-bıçak kurulama süreci kontrol edilmeli',
+    'tarifler, baharat-tuz dengesi ve malzeme kalitesi yemek firması ile birlikte gözden geçirilmeli',
+    'aylık menü çeşitlendirilmeli; aynı öğündeki yemeklerin uyumu (ağır-hafif dengesi) planlanmalı',
+    'gramajlar sözleşmedeki değerlere göre tartılarak kontrol edilmeli',
+    'yağ türü, miktarı ve kızartma yağının değiştirilme sıklığı denetlenmeli; yağ oranı azaltılmalı'
   ];
 
   /* ---------- Veri ---------- */
@@ -169,7 +184,7 @@
   function sample(){
     let s = 11; const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
     const bias = {FASBAT:[.82,.74,.55,.48,.66,.41], ESENYURT:[.71,.58,.62,.39,.52,.47]};
-    const fb = [.62,.44,.35,.40,.71,.66,.58,.37,.52];
+    const fb = {FASBAT:[.62,.44,.35,.40,.71,.66,.58,.37,.52], ESENYURT:[.55,.52,.30,.33,.64,.70,.49,.45,.41]};
     const dishN = [['Mercimek','Ezogelin','Tarhana','Yayla'],['Karnıyarık','İzmir köfte','Tavuk sote','Etli nohut'],['Bulgur pilavı','Şehriyeli pilav'],['Taze fasulye','Yaprak sarma'],['Çoban salata','Mevsim salata'],['Sütlaç','Revani','Kemalpaşa'],['Mandalina','Muz','Elma'],['Ayran','Şalgam'],['Gofret','Sütlü çikolata']];
     const rows = [], names = [], comments = [];
     for (let k=0;k<184;k++){
@@ -177,7 +192,7 @@
       const day = '2026-12-'+String(16+Math.floor(rnd()*6)).padStart(2,'0');
       const hh = [7,8,11,12,12,12,13,13,16,17,19,23][Math.floor(rnd()*12)];
       const d = day+' '+String(hh).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0');
-      const yn = bias[y].map(b => rnd() < b ? 1 : 0), f = fb.map(b => rnd() < b ? 1 : 0);
+      const yn = bias[y].map(b => rnd() < b ? 1 : 0), f = fb[y].map(b => rnd() < b ? 1 : 0);
       rows.push({d, y, yn, f});
       f.forEach((v,g) => { if (v && rnd() < .55) names.push({y, g, n: dishN[g][Math.floor(rnd()*dishN[g].length)]}); });
     }
@@ -186,163 +201,127 @@
   }
 
   /* ---------- Hesap ---------- */
-  function analyze(d, flt){
-    const rows = d.rows.filter(r => flt === 'ALL' || r.y === flt);
-    const n = rows.length;
-    const qs = Q.map((t,i) => { const e = rows.filter(r => r.yn[i] === 1).length; return {i, t, e, h: n - e, p: pct(e, n)}; });
-    const gs = GR.map((g,i) => { const e = rows.filter(r => r.f[i] === 1).length; return {i, g, e, h: n - e, p: pct(e, n)}; });
-    const totE = qs.reduce((a,q) => a + q.e, 0), all = n * N;
-    const days = {}, hours = {};
-    rows.forEach(r => { const g = r.d.slice(0,10); days[g] = (days[g]||0)+1; const t = r.d.slice(11,16), h = parseInt(t.slice(0,2),10); if (t && !isNaN(h)) hours[h] = (hours[h]||0)+1; });
+  function dishList(list){
+    const m = {}; list.forEach(x => { const k = x.n.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(); if (!m[k]) m[k] = {n:x.n, c:0}; m[k].c++; });
+    return Object.values(m).sort((a,b) => b.c - a.c || a.n.localeCompare(b.n,'tr'));
+  }
+  function stats(k){
+    const rows = DATA.rows.filter(r => k === 'ALL' || r.y === k), n = rows.length;
+    const qs = Q.map((t,i) => { const e = rows.filter(r => r.yn[i] === 1).length; return {i, t, e, h: n-e, p: pct(e,n)}; });
+    const names = DATA.names.filter(x => k === 'ALL' || x.y === k);
+    const gs = GR.map((g,i) => { const e = rows.filter(r => r.f[i] === 1).length; return {i, g, e, h: n-e, p: pct(e,n), dishes: dishList(names.filter(x => x.g === i))}; });
+    const totE = qs.reduce((a,q) => a+q.e, 0);
     const dates = rows.map(r => r.d).sort();
-    const names = (d.names||[]).filter(x => flt === 'ALL' || x.y === flt);
-    const comments = (d.comments||[]).filter(x => flt === 'ALL' || x.y === flt);
-    const byCamp = {}; YS.forEach(y => byCamp[y.kod] = d.rows.filter(r => r.y === y.kod).length);
-    return {rows, n, qs, gs, score: pct(totE, all), totE, all, days, hours, first: dates[0], last: dates[dates.length-1], names, comments, byCamp};
+    return {k, rows, n, qs, gs, score: pct(totE, n*N), first: dates[0], last: dates[dates.length-1],
+      comments: DATA.comments.filter(x => k === 'ALL' || x.y === k)};
   }
   const level = p => p < 40 ? 1 : p < 60 ? 2 : p < 80 ? 3 : 4;
-
-  /* ---------- Parçalar ---------- */
   function light(p){
     const L = level(p); let b = '<span class="bulbs" aria-hidden="true">';
     for (let v=1; v<=4; v++) b += '<i class="v'+v+(v===L?' on':'')+'"></i>';
     return '<span class="light">'+b+'</span>'+LEVELS[L-1]+'</span>';
   }
-  function stack(a, b, n, ca, cb, la, lb){
+  function bar(a, b, n){
     const pa = pct(a,n), pb = pct(b,n);
-    return '<div class="stack">' + (pa ? '<span class="'+ca+'" style="flex:'+pa+' 1 0" title="'+la+': '+a+' kişi (%'+f1(pa)+')">'+(pa>=12?'%'+f0(pa):'')+'</span>' : '') +
-      (pb ? '<span class="'+cb+'" style="flex:'+pb+' 1 0" title="'+lb+': '+b+' kişi (%'+f1(pb)+')">'+(pb>=12?'%'+f0(pb):'')+'</span>' : '') + '</div>';
+    return '<div class="bar">'+(pa ? '<span class="y" style="flex:'+pa+' 1 0" title="Evet: '+a+' kişi">'+(pa>=14?'%'+f0(pa):'')+'</span>' : '')+
+      (pb ? '<span class="n" style="flex:'+pb+' 1 0" title="Hayır: '+b+' kişi">'+(pb>=14?'%'+f0(pb):'')+'</span>' : '')+'</div>';
   }
   const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.slice(0,10).split('-'); return d+'.'+m+'.'+y + (s.length > 10 ? ' '+s.slice(11,16) : ''); };
-  const tagc = k => '<span class="tagc '+esc(k)+'">'+esc(kisa(k))+'</span>';
-  function dishTop(list, max){
-    const m = {}; list.forEach(x => { const k = x.n.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(); if (!m[k]) m[k] = {n:x.n, c:0}; m[k].c++; });
-    return Object.values(m).sort((a,b) => b.c - a.c).slice(0, max);
+  const legendYN = '<div class="legend"><span><span class="sw" style="background:var(--ok)"></span>Evet</span><span><span class="sw" style="background:var(--bad)"></span>Hayır</span><span>Durum ışığı “Evet” oranına göre: Kritik &lt;%40 · Geliştirilmeli %40–60 · Yeterli %60–80 · Başarılı ≥%80</span></div>';
+
+  /* ---------- Özet + karşılaştırma ---------- */
+  function overview(S){
+    let h = '<div class="sum">';
+    YS.forEach(y => {
+      const A = S[y.kod];
+      const worst = A.n ? A.qs.slice().sort((a,b) => a.p - b.p)[0] : null;
+      const topG = A.n ? A.gs.slice().sort((a,b) => b.e - a.e)[0] : null;
+      h += '<div class="camp '+y.kod+'"><div class="top"><b>'+esc(y.kod)+' YEMEKHANESİ</b><span>'+f0(A.n)+' katılımcı</span></div><div class="body">' +
+        '<div class="stat"><div class="lab">Katılımcı</div><div class="val">'+f0(A.n)+'</div></div>' +
+        '<div class="stat"><div class="lab">Genel memnuniyet</div><div class="val">'+(A.n ? '%'+f0(A.score) : '–')+'</div>'+(A.n ? light(A.score) : '')+'</div>' +
+        '<div class="line">'+(A.n
+          ? 'En düşük konu: <b>'+esc(qShort(worst.t))+'</b> (%'+f0(worst.p)+' Evet)<br>En çok istenen grup: <b>'+esc(topG.g)+'</b> ('+f0(topG.e)+' kişi)'
+          : 'Bu yemekhaneden henüz katılım yok.')+'</div></div></div>';
+    });
+    h += '</div>';
+
+    const F = S.FASBAT, E = S.ESENYURT;
+    const better = (a,b) => (!F.n || !E.n) ? '<span class="better eq">–</span>' : Math.abs(a-b) < 5 ? '<span class="better eq">Benzer</span>' : a > b ? '<span class="better FASBAT">Fasbat</span>' : '<span class="better ESENYURT">Esenyurt</span>';
+    h += '<div class="card"><h2>İki yemekhanenin karşılaştırması</h2><p class="desc">Her soruda “Evet” diyenlerin oranı. Hangi yemekhanenin daha iyi olduğu sağ sütunda yazar (5 puandan az fark “Benzer” sayılır).</p>' +
+      '<table><thead><tr><th>Memnuniyet sorusu</th><th class="r">Fasbat</th><th class="r">Esenyurt</th><th class="r">Daha iyi</th></tr></thead><tbody>' +
+      Q.map((t,i) => '<tr><td class="q">'+(i+1)+'. '+esc(t)+'</td><td class="r cmpF">'+(F.n ? '%'+f0(F.qs[i].p) : '–')+'</td><td class="r cmpE">'+(E.n ? '%'+f0(E.qs[i].p) : '–')+'</td><td class="r">'+better(F.qs[i].p, E.qs[i].p)+'</td></tr>').join('') +
+      '<tr><td class="q">Genel memnuniyet</td><td class="r cmpF">'+(F.n ? '%'+f0(F.score) : '–')+'</td><td class="r cmpE">'+(E.n ? '%'+f0(E.score) : '–')+'</td><td class="r">'+better(F.score, E.score)+'</td></tr></tbody></table></div>';
+
+    h += '<div class="card"><h2>Yemek grubu talepleri karşılaştırması</h2><p class="desc">“İsterim” diyen kişi sayısı. Hangi yemeğin istendiği her yemekhanenin kendi bölümünde yazar.</p>' +
+      '<table><thead><tr><th>Yemek grubu</th><th class="r">Fasbat</th><th class="r">Esenyurt</th></tr></thead><tbody>' +
+      GR.map((g,i) => '<tr><td class="q">'+esc(g)+'</td><td class="r"><span class="cmpF">'+f0(F.gs[i].e)+' kişi</span> <span class="cnt">(%'+f0(F.gs[i].p)+')</span></td><td class="r"><span class="cmpE">'+f0(E.gs[i].e)+' kişi</span> <span class="cnt">(%'+f0(E.gs[i].p)+')</span></td></tr>').join('') +
+      '</tbody></table></div>';
+    return h;
   }
 
-  /* ---------- Değerlendirme ---------- */
-  function evaluation(A, flt, full){
-    const by = A.qs.slice().sort((a,b) => b.p - a.p);
-    const strong = by.filter(q => q.p >= 60).slice(0,2);
-    const urgent = A.qs.filter(q => q.p < 50).sort((a,b) => a.p - b.p);
-    const improve = A.qs.filter(q => q.p >= 50 && q.p < 65).sort((a,b) => a.p - b.p);
-    const L = level(A.score);
-    const ton = ['ciddi bir memnuniyetsizlik','orta düzeyde ve iyileştirmeye açık bir memnuniyet','genel olarak olumlu bir memnuniyet','yüksek bir memnuniyet'][L-1];
-    const nm = q => '“'+esc(q.t.replace(/\?$/,''))+'”';
-    const kapsam = flt === 'ALL' ? 'İki yemekhanede' : esc(ad(flt))+'nde';
-    let h = '<p>'+kapsam+' toplam <b>'+f0(A.n)+' kişi</b> ankete katılmıştır'+(flt === 'ALL' ? ' (Fasbat: '+f0(A.byCamp.FASBAT||0)+', Esenyurt: '+f0(A.byCamp.ESENYURT||0)+')' : '')+'. Altı memnuniyet sorusuna verilen cevapların <b>%'+f0(A.score)+'</b>’i “Evet” olup genel durum <b>“'+LEVELS[L-1]+'”</b> olarak değerlendirilmektedir; bu sonuç '+ton+' olduğunu göstermektedir.</p>';
-    if (A.n < 30) h += '<p><b>Not:</b> Katılımcı sayısı 30’un altında olduğundan sonuçlar eğilim olarak yorumlanmalıdır.</p>';
-    if (strong.length) h += '<p><b>Güçlü yönler:</b> '+strong.map(q => nm(q)+' (%'+f0(q.p)+' Evet)').join(', ')+'.</p>';
-    if (urgent.length) h += '<p><b>Öncelikli iyileştirme alanları:</b> '+urgent.map(q => nm(q)+' (katılımcıların %'+f0(100-q.p)+'’i Hayır)').join(', ')+'. Bu konularda çalışanların yarısından fazlası memnun değildir.</p>';
-    if (improve.length) h += '<p><b>Geliştirilmesi gereken alanlar:</b> '+improve.map(q => nm(q)+' (%'+f0(q.p)+' Evet)').join(', ')+'.</p>';
-    if (flt === 'ALL' && full.FASBAT.n && full.ESENYURT.n) {
-      const diffs = Q.map((t,i) => ({t, d: full.FASBAT.qs[i].p - full.ESENYURT.qs[i].p})).sort((a,b) => Math.abs(b.d) - Math.abs(a.d));
-      const big = diffs.filter(x => Math.abs(x.d) >= 10).slice(0,2);
-      h += '<p><b>Yemekhane karşılaştırması:</b> Genel “Evet” oranı Fasbat’ta %'+f0(full.FASBAT.score)+', Esenyurt’ta %'+f0(full.ESENYURT.score)+'’dir. ' +
-        (big.length ? 'En belirgin farklar: '+big.map(x => '“'+esc(x.t.replace(/\?$/,''))+'” konusunda '+(x.d > 0 ? 'Fasbat' : 'Esenyurt')+' '+f0(Math.abs(x.d))+' puan önde').join('; ')+'.' : 'İki yemekhane arasında 10 puanı aşan belirgin bir fark yoktur.') + '</p>';
-    }
-    const topG = A.gs.slice().sort((a,b) => b.p - a.p).slice(0,3);
-    h += '<p><b>Yemek talepleri:</b> En çok talep edilen gruplar '+topG.map(g => esc(g.g)+' (%'+f0(g.p)+')').join(', ')+'. ';
-    const tops = topG.map(g => { const t = dishTop(A.names.filter(x => x.g === g.i), 2); return t.length ? esc(g.g)+' için '+t.map(x => '“'+esc(x.n)+'”').join(', ') : ''; }).filter(Boolean);
-    h += (tops.length ? 'Öne çıkan istekler: '+tops.join('; ')+'.' : '') + '</p>';
-    h += '<p>'+(A.comments.length ? 'Katılımcıların <b>'+f0(A.comments.length)+'</b> tanesi “Belirtmek İstediğiniz Husus” alanına görüş yazmıştır; görüşler raporun sonundadır.' : 'Yazılı görüş bırakılmamıştır.')+'</p>';
-    const targets = urgent.concat(improve).slice(0,3);
-    const list = (targets.length ? targets : by.slice(-2)).map(q => '<li><b>'+esc(q.t.replace(/\?$/,''))+':</b> '+ONERI[q.i]+'.</li>').join('');
-    h += '<div class="callout"><b>Öneri ve eylem planı:</b><ul style="margin:6px 0 0;padding-left:18px">'+list+
-      '<li>En çok talep edilen yemek grupları ('+topG.map(g => esc(g.g)).join(', ')+') aylık menü planlamasında önceliklendirilmeli.</li>'+
-      '<li>Bu başlıklar yemek firmasıyla yapılacak değerlendirme toplantısında yazılı bir eylem planına bağlanmalı ve <b>1–2 ay sonra anket tekrarlanarak</b> değişim ölçülmelidir.</li></ul></div>';
-    return h;
+  /* ---------- Tek yemekhane bölümü ---------- */
+  function section(A){
+    const name = ad(A.k).toLocaleUpperCase('tr-TR');
+    let h = '<div class="sec '+A.k+'"><div class="sec-band"><div><h2>'+esc(name)+'</h2><div class="s">'+(A.n ? f0(A.n)+' katılımcı · '+fmtDate(A.first)+' – '+fmtDate(A.last) : 'Henüz katılım yok')+'</div></div>'+(A.n ? light(A.score) : '')+'</div>';
+    if (!A.n) return h + '<div class="card">Bu yemekhaneden henüz cevap gelmedi.</div></div>';
+    const yaz = A.gs.reduce((a,g) => a + g.dishes.reduce((x,d) => x+d.c, 0), 0);
+
+    h += '<div class="kpis">' +
+      '<div class="kpi"><div class="lab">Katılımcı</div><div class="val">'+f0(A.n)+'</div></div>' +
+      '<div class="kpi"><div class="lab">Genel memnuniyet</div><div class="val">%'+f0(A.score)+'</div></div>' +
+      '<div class="kpi"><div class="lab">Yazılan yemek isteği</div><div class="val">'+f0(yaz)+'</div></div>' +
+      '<div class="kpi"><div class="lab">Yazılan görüş</div><div class="val">'+f0(A.comments.length)+'</div></div></div>';
+
+    h += '<div class="card"><h2>1. Memnuniyet soruları</h2><p class="desc">'+esc(ad(A.k))+'nde yemek yiyenlerin verdiği cevaplar.</p><table><thead><tr><th>Soru</th><th class="hide-m">Evet / Hayır</th><th class="r">Evet</th><th class="r">Hayır</th><th>Durum</th></tr></thead><tbody>' +
+      A.qs.map(q => '<tr><td class="q">'+(q.i+1)+'. '+esc(q.t)+'</td><td class="hide-m" style="width:24%">'+bar(q.e, q.h, A.n)+'</td>' +
+        '<td class="r"><div class="pct" style="color:var(--ok)">%'+f0(q.p)+'</div><div class="cnt">'+f0(q.e)+' kişi</div></td><td class="r"><div class="pct" style="color:var(--bad)">%'+f0(100-q.p)+'</div><div class="cnt">'+f0(q.h)+' kişi</div></td><td>'+light(q.p)+'</td></tr>').join('') +
+      '</tbody></table>'+legendYN+'</div>';
+
+    const gsSorted = A.gs.slice().sort((a,b) => b.e - a.e);
+    h += '<div class="card"><h2>2. Yemek talepleri — hangi yemek istendi?</h2><p class="desc">'+esc(ad(A.k))+'nde “İsterim” denen gruplar ve yazılan yemek isimleri. Parantezdeki sayı, o yemeği kaç kişinin yazdığıdır.</p><table><thead><tr><th>Yemek grubu</th><th class="r">İsterim</th><th class="r hide-m">İstemem</th><th style="width:50%">İstenen yemekler</th></tr></thead><tbody>' +
+      gsSorted.map(g => '<tr><td class="q">'+esc(g.g)+'</td><td class="r"><div class="pct" style="color:var(--ok)">'+f0(g.e)+'</div><div class="cnt">kişi · %'+f0(g.p)+'</div></td><td class="r hide-m"><div class="cnt">'+f0(g.h)+' kişi</div></td>' +
+        '<td>'+(g.dishes.length ? '<div class="dishes">'+g.dishes.map(d => '<span class="dish">'+esc(d.n)+(d.c > 1 ? '<b>('+d.c+')</b>' : '')+'</span>').join('')+'</div>' : '<span class="none">Yemek adı yazılmadı</span>')+'</td></tr>').join('') +
+      '</tbody></table></div>';
+
+    h += '<div class="card"><h2>3. Belirtilen hususlar</h2><p class="desc">'+esc(ad(A.k))+'nde yemek yiyenlerin yazdığı görüşler (rastgele sırada).</p>' +
+      (A.comments.length ? '<div class="comments">'+A.comments.map(c => '<div class="cm">'+esc(c.c)+'</div>').join('')+'</div>' : '<span class="none">Görüş yazılmadı.</span>') + '</div>';
+
+    const asc = A.qs.slice().sort((a,b) => a.p - b.p);
+    const weak = asc.filter(q => q.p < 60).slice(0,3), strong = asc.slice().reverse().filter(q => q.p >= 60).slice(0,2);
+    const topG = gsSorted.slice(0,3).filter(g => g.e > 0);
+    h += '<div class="card"><h2>4. Değerlendirme</h2><div class="verdict">' +
+      '<p><b>'+f0(A.n)+'</b> kişi katıldı. Genel memnuniyet <b>%'+f0(A.score)+'</b>, durum: <b>'+LEVELS[level(A.score)-1]+'</b>.'+(A.n < 30 ? ' <i>(Katılım 30’un altında; sonuçlar eğilim olarak yorumlanmalıdır.)</i>' : '')+'</p>' +
+      (strong.length ? '<p><b style="color:var(--ok)">İyi giden:</b> '+strong.map(q => esc(qShort(q.t))+' (%'+f0(q.p)+')').join(', ')+'.</p>' : '') +
+      '<p><b style="color:var(--bad)">İyileştirilmesi gereken:</b> '+(weak.length ? weak.map(q => esc(qShort(q.t))+' (%'+f0(q.p)+')').join(', ')+'.' : '%60’ın altında kalan konu yok.')+'</p>' +
+      (topG.length ? '<p><b style="color:var(--brand2)">En çok istenen:</b> '+topG.map(g => esc(g.g)+(g.dishes.length ? ' ('+g.dishes.slice(0,2).map(d => esc(d.n)).join(', ')+')' : '')).join(' · ')+'.</p>' : '') +
+      (weak.length ? '<p style="margin-top:10px"><b>Öneriler:</b></p><ul>'+weak.map(q => '<li>'+ONERI[q.i].charAt(0).toLocaleUpperCase('tr-TR')+ONERI[q.i].slice(1)+'.</li>').join('')+'</ul>' : '') +
+      '</div></div>';
+
+    const log = A.rows.slice().sort((x,y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+    h += '<div class="card log"><details><summary>5. Katılım kayıtları ('+f0(A.n)+')</summary><p class="desc" style="margin-top:8px">Her katılımın giriş tarihi-saati ve 6 soruya verdiği cevap (E = Evet, H = Hayır).</p><table><thead><tr><th>No</th><th>Tarih-saat</th><th>S1 → S'+N+'</th><th class="r">Evet</th><th class="r">İstenen grup</th></tr></thead><tbody>' +
+      log.map((r,i) => '<tr><td>'+(i+1)+'</td><td>'+esc(fmtDate(r.d))+'</td><td><span class="cells">'+r.yn.map((v,j) => '<i class="'+(v?'y':'n')+'" title="S'+(j+1)+'">'+(v?'E':'H')+'</i>').join('')+'</span></td><td class="r">'+r.yn.reduce((a,c) => a+c,0)+'/'+N+'</td><td class="r">'+r.f.reduce((a,c) => a+c,0)+'/'+G+'</td></tr>').join('') +
+      '</tbody></table></details></div>';
+    return h + '</div>';
   }
 
   /* ---------- Rapor ---------- */
   function render(){
-    const d = DATA, flt = FILTER;
-    const A = analyze(d, flt);
-    const full = {FASBAT: analyze(d,'FASBAT'), ESENYURT: analyze(d,'ESENYURT')};
+    const S = {ALL: stats('ALL')}; YS.forEach(y => S[y.kod] = stats(y.kod));
     const now = new Date().toLocaleString('tr-TR',{dateStyle:'long', timeStyle:'short'});
-    const scope = flt === 'ALL' ? 'TÜM YEMEKHANELER' : ad(flt).toLocaleUpperCase('tr-TR');
-    let h = '<div class="rhead"><div class="l"><img src="arma.jpg" alt=""><div><div class="k">'+esc(C.KURUM)+' · Sonuç Raporu</div><h1>'+esc(C.BASLIK)+'</h1><span class="scope">'+esc(scope)+'</span></div></div>' +
-      '<div class="meta">Anket dönemi: '+fmtDate(A.first)+' – '+fmtDate(A.last)+'<br>Rapor tarihi: '+esc(now)+'</div></div>';
-    if (DEMO) h += '<div class="sample">⚠ ÖRNEK VERİ — Bu rapor tasarımı göstermek için üretilmiş örnek verilerle hazırlanmıştır, gerçek sonuç değildir.</div>';
-    if (!A.n){ $('report').innerHTML = h + '<div class="card" style="margin-top:14px">Bu kapsamda henüz cevap yok. Anket linki paylaşıldıktan sonra sayfayı yenileyin.</div>'; return; }
-
-    h += '<div class="kpis">' +
-      '<div class="kpi"><div class="lab">Katılımcı sayısı</div><div class="val">'+f0(A.n)+'</div><div class="sub">'+(flt==='ALL' ? 'iki yemekhane toplamı' : esc(ad(flt)))+'</div></div>' +
-      (flt === 'ALL'
-        ? '<div class="kpi"><div class="lab">Fasbat</div><div class="val">'+f0(A.byCamp.FASBAT||0)+'</div><div class="sub">kişi · %'+f0(pct(A.byCamp.FASBAT||0, A.n))+'</div></div>' +
-          '<div class="kpi"><div class="lab">Esenyurt</div><div class="val">'+f0(A.byCamp.ESENYURT||0)+'</div><div class="sub">kişi · %'+f0(pct(A.byCamp.ESENYURT||0, A.n))+'</div></div>'
-        : '<div class="kpi"><div class="lab">“Evet” cevabı</div><div class="val" style="color:var(--l4)">'+f0(A.totE)+'</div><div class="sub">toplam '+f0(A.all)+' cevaptan</div></div>' +
-          '<div class="kpi"><div class="lab">“Hayır” cevabı</div><div class="val" style="color:var(--l1)">'+f0(A.all - A.totE)+'</div><div class="sub">toplam '+f0(A.all)+' cevaptan</div></div>') +
-      '<div class="kpi"><div class="lab">Genel memnuniyet (Evet oranı)</div><div class="val">%'+f0(A.score)+'</div><div class="sub">'+light(A.score)+'</div></div></div>';
-
-    // 1. Memnuniyet soruları
-    h += '<div class="card"><h2>1 · Memnuniyet soruları <span class="n">· '+esc(scope.toLocaleLowerCase('tr-TR'))+'</span></h2><table><thead><tr><th class="l">Soru</th><th class="l">Durum</th><th class="bar l">Evet / Hayır</th><th>Evet</th><th>Hayır</th><th>Evet %</th></tr></thead><tbody>';
-    A.qs.forEach(q => {
-      h += '<tr><td class="q">'+(q.i+1)+'. '+esc(q.t)+'</td><td class="l">'+light(q.p)+'</td><td class="bar">'+stack(q.e, q.h, A.n, 'ev', 'ha', 'Evet', 'Hayır')+'</td>' +
-        '<td><div class="pc">'+f0(q.e)+'</div><div class="ct">kişi</div></td><td><div class="pc">'+f0(q.h)+'</div><div class="ct">kişi</div></td><td class="score">%'+f0(q.p)+'</td></tr>';
-    });
-    h += '</tbody></table><div class="legend"><span><span class="sw ev"></span>Evet</span><span><span class="sw ha"></span>Hayır</span><span style="margin-left:auto">Işık eşikleri (Evet oranı): '+light(20)+' &lt;%40 · '+light(50)+' %40–60 · '+light(70)+' %60–80 · '+light(90)+' ≥%80</span></div></div>';
-
-    // Karşılaştırma
-    if (flt === 'ALL') {
-      h += '<div class="card"><h2>Yemekhane karşılaştırması <span class="n">· “Evet” oranları</span></h2><table><thead><tr><th class="l">Soru</th><th class="l">Fasbat ('+f0(full.FASBAT.n)+' kişi)</th><th class="l">Esenyurt ('+f0(full.ESENYURT.n)+' kişi)</th><th>Fark (F − E)</th></tr></thead><tbody>';
-      Q.forEach((t,i) => {
-        const a = full.FASBAT.qs[i].p, b = full.ESENYURT.qs[i].p, df = a - b;
-        h += '<tr><td class="q">'+(i+1)+'. '+esc(t)+'</td><td class="l"><b>%'+f0(a)+'</b> &nbsp;'+(full.FASBAT.n ? light(a) : '–')+'</td><td class="l"><b>%'+f0(b)+'</b> &nbsp;'+(full.ESENYURT.n ? light(b) : '–')+'</td><td class="diff '+(df>0?'up':df<0?'down':'')+'"><b>'+(df>0?'+':'')+f0(df)+'</b></td></tr>';
-      });
-      h += '<tr><td class="q">Genel</td><td class="l"><b>%'+f0(full.FASBAT.score)+'</b></td><td class="l"><b>%'+f0(full.ESENYURT.score)+'</b></td><td><b>'+((full.FASBAT.score-full.ESENYURT.score)>0?'+':'')+f0(full.FASBAT.score-full.ESENYURT.score)+'</b></td></tr></tbody></table></div>';
-    }
-
-    // Odak / güçlü
-    const asc = A.qs.slice().sort((a,b) => a.p - b.p);
-    const item = (q,k,col) => '<li><span class="no" style="background:'+col+'">'+k+'</span><div><div class="t">'+esc(q.t)+'</div><div class="d">%'+f0(q.p)+' Evet · %'+f0(100-q.p)+' Hayır</div></div></li>';
-    h += '<div class="two"><div class="card"><h2>🎯 Odaklanılması gereken alanlar</h2><ol class="rank">'+asc.slice(0,3).map((q,k) => item(q,k+1,'var(--l1)')).join('')+'</ol></div>' +
-         '<div class="card"><h2>✅ En güçlü alanlar</h2><ol class="rank">'+asc.slice(-3).reverse().map((q,k) => item(q,k+1,'var(--l4)')).join('')+'</ol></div></div>';
-
-    // 2. Yemek grupları
-    h += '<div class="card"><h2>2 · Yemek grubu tercihleri <span class="n">· “İsterim” oranı ve en çok istenen yemekler</span></h2><table><thead><tr><th class="l">Yemek grubu</th><th class="bar l">İsterim / İstemem</th><th>İsterim</th><th>İstemem</th><th class="l" style="width:36%">En çok istenen yemekler</th></tr></thead><tbody>';
-    A.gs.slice().sort((a,b) => b.p - a.p).forEach(g => {
-      const top = dishTop(A.names.filter(x => x.g === g.i), 4);
-      h += '<tr><td class="q">'+esc(g.g)+'</td><td class="bar">'+stack(g.e, g.h, A.n, 'is', 'ist', 'İsterim', 'İstemem')+'</td><td><div class="pc">%'+f0(g.p)+'</div><div class="ct">'+f0(g.e)+' kişi</div></td><td><div class="pc">%'+f0(100-g.p)+'</div><div class="ct">'+f0(g.h)+' kişi</div></td>' +
-        '<td class="l"><div class="dishes">'+(top.length ? top.map(x => '<span class="dish">'+esc(x.n)+'<b>'+x.c+'</b></span>').join('') : '<span class="ct">—</span>')+'</div></td></tr>';
-    });
-    h += '</tbody></table><div class="legend"><span><span class="sw is"></span>İsterim</span><span><span class="sw ist"></span>İstemem</span><span>Yemek adlarının yanındaki sayı: kaç kişinin yazdığı</span></div></div>';
-
-    // Günlük / saatlik
-    const dk = Object.keys(A.days).sort();
-    const hk = Object.keys(A.hours).map(Number).sort((a,b) => a-b);
-    const dayCard = dk.length ? (() => { const mx = Math.max.apply(null, dk.map(k => A.days[k]));
-      return '<div class="card"><h2>Günlere göre katılım</h2><div class="days">'+dk.map(k => '<div style="height:'+(A.days[k]/mx*100)+'%" title="'+fmtDate(k)+': '+A.days[k]+' kişi"><em>'+A.days[k]+'</em></div>').join('')+'</div><div class="dlab">'+dk.map(k => '<span>'+fmtDate(k).slice(0,5)+'</span>').join('')+'</div></div>'; })() : '';
-    const hourCard = hk.length ? (() => { const hs = []; for (let x=hk[0]; x<=hk[hk.length-1]; x++) hs.push(x);
-      const mx = Math.max.apply(null, hs.map(x => A.hours[x]||0)), peak = hs.reduce((a,b) => (A.hours[b]||0) > (A.hours[a]||0) ? b : a, hs[0]);
-      return '<div class="card"><h2>Saatlere göre katılım <span class="n">· en yoğun '+String(peak).padStart(2,'0')+':00–'+String(peak+1).padStart(2,'0')+':00</span></h2><div class="days">'+hs.map(x => '<div style="height:'+((A.hours[x]||0)/mx*100)+'%" title="'+String(x).padStart(2,'0')+':00 – '+(A.hours[x]||0)+' kişi"><em>'+(A.hours[x]||'')+'</em></div>').join('')+'</div><div class="dlab">'+hs.map(x => '<span>'+String(x).padStart(2,'0')+'</span>').join('')+'</div></div>'; })() : '';
-    h += '<div class="two">'+dayCard+hourCard+'</div>';
-
-    // Değerlendirme
-    h += '<div class="card eval pb"><h2>📝 Genel değerlendirme</h2>'+evaluation(A, flt, full)+'</div>';
-
-    // Katılım kayıtları
-    const log = A.rows.map((r,k) => ({r,k})).sort((x,y) => x.r.d < y.r.d ? -1 : x.r.d > y.r.d ? 1 : x.k - y.k);
-    h += '<div class="card log"><h2>Katılım kayıtları <span class="n">· giriş tarihi-saati, yemekhane ve cevaplar (E = Evet, H = Hayır)</span></h2><table><thead><tr><th>No</th><th class="l">Giriş tarihi-saati</th><th class="l">Yemekhane</th><th class="l">S1 → S'+N+'</th><th>Evet</th><th>İstenen grup</th></tr></thead><tbody>' +
-      log.map((x,i) => { const e = x.r.yn.reduce((a,c) => a+c, 0), fc = x.r.f.reduce((a,c) => a+c, 0);
-        return '<tr><td>'+(i+1)+'</td><td class="l">'+esc(fmtDate(x.r.d))+'</td><td class="l">'+tagc(x.r.y)+'</td><td class="l"><span class="cells">'+x.r.yn.map((v,j) => '<i class="'+(v?'ev':'ha')+'" title="S'+(j+1)+': '+(v?'Evet':'Hayır')+'">'+(v?'E':'H')+'</i>').join('')+'</span></td><td class="score">'+e+'/'+N+'</td><td>'+fc+'/'+G+'</td></tr>'; }).join('') +
-      '</tbody></table></div>';
-
-    // Husus
-    if (A.comments.length) {
-      h += '<div class="card"><h2>Belirtmek istenen hususlar <span class="n">· '+f0(A.comments.length)+' görüş, rastgele sırada</span></h2><div class="comments">' +
-        A.comments.map(c => '<div class="cm">'+tagc(c.y)+esc(c.c)+'</div>').join('') + '</div></div>';
-    }
+    let h = '<div class="rhead"><div class="l"><img src="arma.jpg" alt=""><div><div class="k">'+esc(C.KURUM)+' · Sonuç Raporu</div><h1>'+esc(C.BASLIK)+'</h1></div></div>' +
+      '<div class="meta">Toplam katılımcı: <b>'+f0(S.ALL.n)+'</b><br>Anket dönemi: '+fmtDate(S.ALL.first)+' – '+fmtDate(S.ALL.last)+'<br>Rapor tarihi: '+esc(now)+'</div></div>';
+    if (DEMO) h += '<div class="sample">⚠ ÖRNEK VERİ — Bu rapor tasarımı göstermek için örnek verilerle hazırlanmıştır, gerçek sonuç değildir.</div>';
+    if (!S.ALL.n) { $('report').innerHTML = h + '<div class="card">Henüz cevap yok. Anket linki paylaşıldıktan sonra sayfayı yenileyin.</div>'; return; }
+    if (VIEW === 'ALL') { h += overview(S); YS.forEach(y => h += section(S[y.kod])); }
+    else h += section(S[VIEW]);
     h += '<div class="foot">Bu anket anonim olarak yapılmıştır. Ad, soyad, telefon numarası ve IP adresi toplanmamış; cevaplar yalnızca toplu olarak raporlanmıştır.</div>';
     $('report').innerHTML = h;
   }
 
-  /* ---------- Filtre ---------- */
-  const segs = [{k:'ALL', t:'Tümü'}].concat(YS.map(y => ({k:y.kod, t:kisa(y.kod)})));
-  segs.forEach(sg => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = sg.t; b.dataset.k = sg.k;
-    b.setAttribute('aria-pressed', String(sg.k === FILTER));
-    b.addEventListener('click', () => { FILTER = sg.k; document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+  [{k:'ALL', t:'Tüm rapor'}].concat(YS.map(y => ({k:y.kod, t:'Sadece '+kisa(y.kod)}))).forEach(sg => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = sg.t;
+    b.setAttribute('aria-pressed', String(sg.k === VIEW));
+    b.addEventListener('click', () => { VIEW = sg.k; document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
     $('seg').appendChild(b);
   });
 
@@ -350,15 +329,17 @@
   function csv(){
     if (!DATA) return;
     const q = s => '"'+String(s).replace(/"/g,'""')+'"';
-    const full = {ALL: analyze(DATA,'ALL'), FASBAT: analyze(DATA,'FASBAT'), ESENYURT: analyze(DATA,'ESENYURT')};
-    let out = [q('Soru'), q('Tümü Evet %'), q('Fasbat Evet %'), q('Esenyurt Evet %')].join(';')+'\n';
-    Q.forEach((t,i) => { out += [q(t), f1(full.ALL.qs[i].p), f1(full.FASBAT.qs[i].p), f1(full.ESENYURT.qs[i].p)].join(';')+'\n'; });
-    out += [q('Genel'), f1(full.ALL.score), f1(full.FASBAT.score), f1(full.ESENYURT.score)].join(';')+'\n\n';
-    out += [q('Yemek grubu'), q('Tümü İsterim %'), q('Fasbat İsterim %'), q('Esenyurt İsterim %')].join(';')+'\n';
-    GR.forEach((g,i) => { out += [q(g), f1(full.ALL.gs[i].p), f1(full.FASBAT.gs[i].p), f1(full.ESENYURT.gs[i].p)].join(';')+'\n'; });
-    out += '\n'+[q('Tarih-Saat'), q('Yemekhane'), ...Q.map((_,i) => q('S'+(i+1))), ...GR.map(g => q(g))].join(';')+'\n';
+    const S = {}; YS.forEach(y => S[y.kod] = stats(y.kod));
+    let out = [q('Memnuniyet sorusu'), ...YS.map(y => q(ad(y.kod)+' Evet %'))].join(';')+'\n';
+    Q.forEach((t,i) => { out += [q(t), ...YS.map(y => f1(S[y.kod].qs[i].p))].join(';')+'\n'; });
+    out += [q('Genel memnuniyet'), ...YS.map(y => f1(S[y.kod].score))].join(';')+'\n\n';
+    YS.forEach(y => {
+      out += q(ad(y.kod)+' — yemek talepleri')+'\n'+[q('Yemek grubu'), q('İsterim (kişi)'), q('İstemem (kişi)'), q('İstenen yemekler')].join(';')+'\n';
+      S[y.kod].gs.forEach(g => { out += [q(g.g), g.e, g.h, q(g.dishes.map(d => d.n+(d.c>1?' ('+d.c+')':'')).join(', '))].join(';')+'\n'; });
+      out += '\n';
+    });
+    out += [q('Tarih-Saat'), q('Yemekhane'), ...Q.map((_,i) => q('S'+(i+1))), ...GR.map(g => q(g))].join(';')+'\n';
     DATA.rows.forEach(r => { out += [r.d, q(ad(r.y)), ...r.yn.map(v => v?'Evet':'Hayır'), ...r.f.map(v => v?'İsterim':'İstemem')].join(';')+'\n'; });
-    if (DATA.names.length){ out += '\n'+[q('Yemekhane'), q('Yemek grubu'), q('İstenen yemek')].join(';')+'\n'; DATA.names.forEach(x => out += [q(ad(x.y)), q(GR[x.g]), q(x.n)].join(';')+'\n'); }
     if (DATA.comments.length){ out += '\n'+[q('Yemekhane'), q('Belirtmek İstediğiniz Husus')].join(';')+'\n'; DATA.comments.forEach(c => out += [q(ad(c.y)), q(c.c)].join(';')+'\n'); }
     const blob = new Blob(['﻿'+out], {type:'text/csv;charset=utf-8'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -370,7 +351,7 @@
     $('err').textContent=''; $('girbtn').disabled = true; $('girbtn').textContent = 'Yükleniyor…';
     try{
       DATA = await fetchData(key);
-      DATA.names = DATA.names || []; DATA.comments = DATA.comments || [];
+      DATA.rows = DATA.rows || []; DATA.names = DATA.names || []; DATA.comments = DATA.comments || [];
       try{ sessionStorage.setItem('ya_key', key); }catch(e){}
       $('v-login').classList.add('hidden'); $('v-report').classList.remove('hidden');
       render();
@@ -380,7 +361,8 @@
     }finally{ $('girbtn').disabled = false; $('girbtn').textContent = 'Raporu Göster'; }
   }
   $('f').addEventListener('submit', e => { e.preventDefault(); open($('pw').value); });
-  $('b-pdf').addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+  $('b-pdf').addEventListener('click', () => { document.querySelectorAll('details').forEach(d => d.open = true); window.print(); });
   $('b-csv').addEventListener('click', csv);
   $('b-refresh').addEventListener('click', () => { let k=''; try{k=sessionStorage.getItem('ya_key')||'';}catch(e){} open(k); });
   let saved=''; try{ saved = sessionStorage.getItem('ya_key')||''; }catch(e){}
