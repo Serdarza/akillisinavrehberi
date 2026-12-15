@@ -193,7 +193,7 @@
     const all = tot[1]+tot[2]+tot[3]+tot[4];
     const avg = all ? (tot[1]+2*tot[2]+3*tot[3]+4*tot[4])/all : 0;
     const score = all ? (avg-1)/3*100 : 0;
-    const days = {}, hours = {}; rows.forEach(r => { const g = r.d.slice(0,10); days[g] = (days[g]||0)+1; const h = parseInt(r.d.slice(11,13),10); if (!isNaN(h)) hours[h] = (hours[h]||0)+1; });
+    const days = {}, hours = {}; rows.forEach(r => { const g = r.d.slice(0,10); days[g] = (days[g]||0)+1; const t = r.d.slice(11,16); const h = parseInt(t.slice(0,2),10); if (t && t !== '00:00' && !isNaN(h)) hours[h] = (hours[h]||0)+1; /* 00:00 = saat kaydı olmayan eski satırlar */ });
     const dates = rows.map(r => r.d).sort();
     return {n, qs, tot, all, avg, score, pos:pct(tot[3]+tot[4],all), neg:pct(tot[1]+tot[2],all),
       days, hours, first: dates[0], last: dates[dates.length-1], comments: d.comments||[]};
@@ -220,7 +220,7 @@
     return '<div class="legend">' + [1,2,3,4].map(v =>
       '<span><span class="sw v'+v+'bg"></span>'+esc(LBL[v-1])+': <b>%'+f1(pct(c[v],m))+'</b> ('+f0(c[v])+')</span>').join('') + '</div>';
   }
-  const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.slice(0,10).split('-'); return d+'.'+m+'.'+y + (s.length > 10 ? ' '+s.slice(11,16) : ''); };
+  const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.slice(0,10).split('-'); return d+'.'+m+'.'+y + (s.length > 10 && s.slice(11,16) !== '00:00' ? ' '+s.slice(11,16) : ''); };
 
   /* ---------------- Değerlendirme metni ---------------- */
   function evaluation(A){
