@@ -100,8 +100,21 @@
   .thanks-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
   .preview{position:relative;width:100%;overflow:hidden;border-radius:8px;box-shadow:0 2px 14px rgba(20,16,60,.18);background:#fff;margin:6px 0 14px}
   .preview .cert{transform-origin:0 0;position:absolute;left:0;top:0}
-  .btn.gold{background:#C79A2E;color:#1A1548}
+  .btn.btn-gold{background:#C79A2E;color:#1A1548}
+  #pdfThanks,#pdfForm{white-space:nowrap;font-size:15.5px}
   .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+  .doc-h{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand2);margin:4px 0 6px}
+  .cert .tbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 90px}
+  .cert .ty{font-size:46px;letter-spacing:.32em;color:#221C5C;font-weight:700;margin-bottom:6px}
+  .cert .ty::after{content:"";display:block;width:90px;height:3px;background:#C79A2E;margin:12px auto 0}
+  .cert .tbody p{font-size:20px;line-height:1.75;margin:0 0 12px}
+  .cert .tbody .hi{font-weight:700;font-style:italic;color:#221C5C;margin-top:14px}
+  .cert .fbody{flex:1;padding-top:18px}
+  .cert.form table{font-size:15.5px}
+  .cert.form td{padding:9px 10px} .cert.form th{padding:8px 10px;font-size:13.5px}
+  .cert.form .tick{width:21px;height:21px;line-height:19px;font-size:13px}
+  .cert.form .cmt{max-height:60px;font-size:14px;padding:8px 10px;margin-top:12px}
+  @media print{ body.printing[data-print=hostThanks] #hostForm, body.printing[data-print=hostForm] #hostThanks{display:none} }
   #certHost{position:fixed;left:-20000px;top:0}
   /* Belge (A4 yatay, 1123x794) */
   .cert{width:1123px;height:794px;background:#fff;color:#1D1A3A;font-family:Georgia,"Times New Roman",serif;box-sizing:border-box;padding:22px}
@@ -197,9 +210,13 @@
       <div><h2 id="doneTitle">Teşekkür ederiz!</h2><p id="doneSub">Cevaplarınız anonim olarak kaydedildi.</p></div>
     </div>
     <div id="receiptArea">
-      <div class="preview" id="preview"></div>
-      <button class="btn gold" id="pdfBtn">📄 Belgemi PDF olarak indir</button>
-      <div class="note">Bu linki daha sonra aynı telefondan açtığınızda belgenizi tekrar görebilir ve indirebilirsiniz.</div>
+      <div class="doc-h">1 · Teşekkür Belgesi</div>
+      <div class="preview" id="pvThanks"></div>
+      <button class="btn btn-gold" id="pdfThanks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Teşekkür Belgesini İndir (PDF)</button>
+      <div class="doc-h" style="margin-top:22px">2 · Anket Cevaplarım</div>
+      <div class="preview" id="pvForm"></div>
+      <button class="btn" id="pdfForm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Anket Cevaplarımı İndir (PDF)</button>
+      <div class="note">Bu linki daha sonra aynı telefondan açtığınızda iki belgeyi de tekrar görebilir ve indirebilirsiniz.</div>
     </div>
     <p id="noReceipt" class="hidden" style="margin:0;color:var(--muted)">Her telefondan yalnızca bir kez katılım yapılabilir. Katkınız için teşekkür ederiz.</p>
   </section>
@@ -272,52 +289,66 @@
   function loadReceipt(){ try{ const r = JSON.parse(localStorage.getItem(KEY_RCPT)||'null'); return r && Array.isArray(r.answers) ? r : null; }catch(e){ return null; } }
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function certHTML(r){
-    const dt = new Date(r.ts);
-    const tarih = dt.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'}) + ', saat ' + dt.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'});
-    const rows = C.SORULAR.map((q,i) => '<tr><td class="q">'+(i+1)+'. '+esc(q)+'</td>' + [1,2,3,4].map(v => '<td><span class="tick'+(r.answers[i]===v?' on v'+v:'')+'">'+(r.answers[i]===v?'✓':'')+'</span></td>').join('') + '</tr>').join('');
-    return '<div class="cert"><div class="f1"><div class="f2">' +
-      '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>' +
-      '<div class="head"><img src="arma.jpg" alt=""><div class="t"><div class="org">'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</div><h3>'+esc(C.BASLIK.toLocaleUpperCase('tr-TR'))+'</h3><div class="sub">Katılım ve Teşekkür Belgesi</div></div><img src="arma.jpg" alt="" style="visibility:hidden"></div>' +
-      '<div class="body"><div class="letter"><p><b>Değerli Çalışma Arkadaşımız,</b></p>' +
-        '<p>İşçi Yemekhanesi Memnuniyet Anketi’ne gösterdiğiniz ilgi ve paylaştığınız değerli görüşler için teşekkür ederim.</p>' +
-        '<p>Görüşleriniz, yemek hizmetinin kalitesinin artırılması amacıyla titizlikle değerlendirilecek ve iyileştirme çalışmalarına yön verecektir.</p>' +
+  function head(sub){
+    return '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>' +
+      '<div class="head"><img src="arma.jpg" alt=""><div class="t"><div class="org">'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</div><h3>'+esc(C.BASLIK.toLocaleUpperCase('tr-TR'))+'</h3><div class="sub">'+sub+'</div></div><img src="arma.jpg" alt="" style="visibility:hidden"></div>';
+  }
+  function tarihOf(r){ const dt = new Date(r.ts); return dt.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'}) + ', saat ' + dt.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}); }
+  function thanksHTML(r){
+    return '<div class="cert"><div class="f1"><div class="f2">' + head('Teşekkür Belgesi') +
+      '<div class="tbody"><div class="ty">TEŞEKKÜR</div>' +
+        '<p class="hi">Değerli Çalışma Arkadaşımız,</p>' +
+        '<p>İşçi Yemekhanesi Memnuniyet Anketi’ne gösterdiğiniz ilgi ve paylaştığınız değerli görüşler için teşekkür ederim. ' +
+        'Görüşleriniz, yemek hizmetinin kalitesinin artırılması amacıyla titizlikle değerlendirilecek ve iyileştirme çalışmalarına yön verecektir.</p>' +
         '<p>Katkılarınızdan dolayı teşekkür eder, çalışmalarınızda başarılar dilerim.</p></div>' +
-        '<div><table><thead><tr><th style="text-align:left">Değerlendirme konusu</th>' + C.SECENEKLER.map(o => '<th>'+esc(o)+'</th>').join('') + '</tr></thead><tbody>'+rows+'</tbody></table>' +
-        (r.comment ? '<div class="cmt"><b>Görüşünüz:</b> '+esc(r.comment)+'</div>' : '') + '</div></div>' +
-      '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarih)+'</b><br>Bu belge anonimdir; kimlik bilgisi içermez ve yalnızca katılımcının cihazında oluşturulur.</div>' +
+      '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarihOf(r))+'</b><br>Bu belge anonimdir; kimlik bilgisi içermez.</div>' +
         '<div class="sign"><div class="line"></div><b>'+esc(C.IMZA_UNVAN || 'Fabrika Komutanı')+'</b><small>'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</small></div></div>' +
       '</div></div></div>';
   }
+  function formHTML(r){
+    const rows = C.SORULAR.map((q,i) => '<tr><td class="q">'+(i+1)+'. '+esc(q)+'</td>' + [1,2,3,4].map(v => '<td><span class="tick'+(r.answers[i]===v?' on v'+v:'')+'">'+(r.answers[i]===v?'✓':'')+'</span></td>').join('') + '</tr>').join('');
+    return '<div class="cert form"><div class="f1"><div class="f2">' + head('Katılımcı Anket Formu') +
+      '<div class="fbody"><table><thead><tr><th style="text-align:left">Değerlendirme konusu</th>' + C.SECENEKLER.map(o => '<th>'+esc(o)+'</th>').join('') + '</tr></thead><tbody>'+rows+'</tbody></table>' +
+        '<div class="cmt"><b>Görüş ve öneri:</b> '+(r.comment ? esc(r.comment) : '<i style="color:#8A86A8">Belirtilmedi</i>')+'</div></div>' +
+      '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarihOf(r))+'</b></div>' +
+        '<div class="meta" style="text-align:right">Bu form anonimdir; kimlik bilgisi içermez<br>ve yalnızca katılımcının cihazında oluşturulur.</div></div>' +
+      '</div></div></div>';
+  }
   function fitPreview(){
-    const pv = $('preview'), c = pv.querySelector('.cert'); if (!c) return;
-    const k = pv.clientWidth / 1123; c.style.transform = 'scale('+k+')'; pv.style.height = (794*k)+'px';
+    ['pvThanks','pvForm'].forEach(id => {
+      const pv = $(id), c = pv.querySelector('.cert'); if (!c) return;
+      const k = pv.clientWidth / 1123; c.style.transform = 'scale('+k+')'; pv.style.height = (794*k)+'px';
+    });
   }
   window.addEventListener('resize', fitPreview);
   function showReceipt(r, fresh){
     $('doneTitle').textContent = fresh ? 'Teşekkür ederiz!' : 'Ankete katıldınız';
     $('doneSub').textContent = fresh ? 'Cevaplarınız anonim olarak kaydedildi.' : 'Her telefondan yalnızca bir kez katılım yapılabilir.';
     if (r) {
-      $('preview').innerHTML = certHTML(r); $('certHost').innerHTML = certHTML(r);
+      $('pvThanks').innerHTML = thanksHTML(r); $('pvForm').innerHTML = formHTML(r);
+      $('certHost').innerHTML = '<div id="hostThanks">'+thanksHTML(r)+'</div><div id="hostForm">'+formHTML(r)+'</div>';
       $('receiptArea').classList.remove('hidden'); $('noReceipt').classList.add('hidden');
     } else { $('receiptArea').classList.add('hidden'); $('noReceipt').classList.remove('hidden'); }
     show('s-done'); requestAnimationFrame(fitPreview);
   }
   function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
-  $('pdfBtn').addEventListener('click', async () => {
-    const btn = $('pdfBtn'), old = btn.textContent; btn.disabled = true; btn.textContent = 'PDF hazırlanıyor…';
+  async function downloadPdf(btn, hostId, fileName){
+    const old = btn.textContent; btn.disabled = true; btn.textContent = 'PDF hazırlanıyor…';
     try {
       if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
       if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-      const el = $('certHost').querySelector('.cert');
+      const el = $(hostId).querySelector('.cert');
       const canvas = await html2canvas(el, {scale:2, backgroundColor:'#ffffff', useCORS:true});
       const pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
-      pdf.save('Yemekhane-Anketi-Tesekkur-Belgesi.pdf');
+      pdf.save(fileName);
     } catch (e) {
-      document.body.classList.add('printing'); window.print(); setTimeout(() => document.body.classList.remove('printing'), 500);
+      document.body.classList.add('printing'); document.body.dataset.print = hostId;
+      window.print(); setTimeout(() => document.body.classList.remove('printing'), 500);
     } finally { btn.disabled = false; btn.textContent = old; }
-  });
+  }
+  $('pdfThanks').addEventListener('click', e => downloadPdf(e.currentTarget, 'hostThanks', 'Yemekhane-Anketi-Tesekkur-Belgesi.pdf'));
+  $('pdfForm').addEventListener('click', e => downloadPdf(e.currentTarget, 'hostForm', 'Yemekhane-Anketi-Cevaplarim.pdf'));
 
   if (load(KEY_DONE) === '1') showReceipt(loadReceipt(), false);
   else if (END && new Date() >= END) show('s-closed');
