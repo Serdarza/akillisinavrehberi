@@ -89,6 +89,10 @@
   .cm{break-inside:avoid;background:#F7F9F8;border-left:3px solid #C9D6D2;border-radius:6px;padding:8px 10px;margin:0 0 8px;font-size:13px}
   .eval p{margin:0 0 10px}
   .eval .callout{background:#EEF6F3;border:1px solid #D3E7DF;border-radius:10px;padding:12px 14px}
+  .log td{padding:6px 6px}
+  .log .cells{display:inline-flex;gap:3px}
+  .log .cells i{width:18px;height:18px;border-radius:4px;display:inline-grid;place-items:center;font-size:10px;font-style:normal;font-weight:700;color:#fff}
+  .log .cells i.v2,.log .cells i.v3{color:#1A1A1A}
   .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px}
   @media (max-width:720px){
     .kpis{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr} .comments{columns:1}
@@ -103,6 +107,7 @@
     .kpis{grid-template-columns:repeat(4,1fr)} .two{grid-template-columns:1fr 1fr} .comments{columns:2}
     td.bar,th.bar{display:table-cell}
     .pb{break-before:page}
+    .card.log{break-inside:auto} .log tr{break-inside:avoid}
   }
 </style>
 </head>
@@ -301,6 +306,14 @@
       h += '<div class="card"><h2>Saatlere göre katılım <span class="n">· en yoğun saat '+String(peak).padStart(2,'0')+':00–'+String(peak+1).padStart(2,'0')+':00</span></h2><div class="days">'+hs.map(x => '<div style="height:'+((A.hours[x]||0)/mx*100)+'%" title="'+String(x).padStart(2,'0')+':00 – '+(A.hours[x]||0)+' kişi"><em>'+(A.hours[x]||'')+'</em></div>').join('')+'</div>' +
            '<div class="dlab">'+hs.map(x => '<span>'+String(x).padStart(2,'0')+'</span>').join('')+'</div></div>';
     }
+
+    // Katılım kayıtları (her cevabın giriş tarihi-saati)
+    const log = DATA.rows.map((r,k) => ({r, k})).sort((x,y) => x.r.d < y.r.d ? -1 : x.r.d > y.r.d ? 1 : x.k - y.k);
+    h += '<div class="card log"><h2>Katılım kayıtları <span class="n">· her katılımın giriş tarihi-saati ve verdiği puanlar (S1–S'+N+')</span></h2><table><thead><tr><th>No</th><th style="text-align:left">Giriş tarihi-saati</th><th style="text-align:left">Cevaplar (S1 → S'+N+')</th><th>Kişi skoru</th><th>Durum</th></tr></thead><tbody>' +
+      log.map((x,i) => {
+        const a = x.r.a, av = a.reduce((p,c) => p+c, 0)/a.length, sc = (av-1)/3*100;
+        return '<tr><td>'+(i+1)+'</td><td style="text-align:left">'+esc(fmtDate(x.r.d))+'</td><td style="text-align:left"><span class="cells">'+a.map((v,j) => '<i class="v'+v+' v'+v+'bg" title="S'+(j+1)+': '+esc(LBL[v-1])+'">'+v+'</i>').join('')+'</span></td><td class="score">%'+f0(sc)+'</td><td style="text-align:left">'+light(sc)+'</td></tr>';
+      }).join('') + '</tbody></table><div class="legend" style="margin-top:10px">Kutulardaki sayı: 1 = '+esc(LBL[0])+', 2 = '+esc(LBL[1])+', 3 = '+esc(LBL[2])+', 4 = '+esc(LBL[3])+'</div></div>';
 
     // Değerlendirme
     h += '<div class="card eval pb"><h2>📝 Genel değerlendirme</h2>'+evaluation(A)+'</div>';
