@@ -79,6 +79,68 @@
   .demo{background:#FFF4DE;color:#7A4B00;font-size:13px;text-align:center;padding:8px}
   footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
   @media (max-width:360px){.opt{font-size:12px}.qt{font-size:16px}}
+
+  /* Tarih + geri sayım */
+  .datebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .datebar b{color:var(--ink)}
+  .cd{background:linear-gradient(150deg,#221C5C,#3A3192);color:#fff;border-radius:14px;padding:14px 12px 12px;margin:0 0 16px;text-align:center}
+  .cd .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#E9CF7A;font-weight:700;margin-bottom:8px}
+  .cd .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .cd .boxes div{background:rgba(255,255,255,.10);border-radius:10px;padding:8px 0 6px}
+  .cd .boxes b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:800}
+  .cd .boxes span{font-size:11px;opacity:.8}
+  .cd .end{font-size:12.5px;opacity:.85;margin-top:8px}
+  .cd.closed{background:#5B5B6B}
+  .mini-cd{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+  /* Teşekkür / belge */
+  .thanks-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .thanks-h .ok{flex:none;width:44px;height:44px;border-radius:50%;background:#E6F3EC;display:grid;place-items:center}
+  .thanks-h h2{margin:0;font-size:20px}
+  .thanks-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .preview{position:relative;width:100%;overflow:hidden;border-radius:8px;box-shadow:0 2px 14px rgba(20,16,60,.18);background:#fff;margin:6px 0 14px}
+  .preview .cert{transform-origin:0 0;position:absolute;left:0;top:0}
+  .btn.gold{background:#C79A2E;color:#1A1548}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+  #certHost{position:fixed;left:-20000px;top:0}
+  /* Belge (A4 yatay, 1123x794) */
+  .cert{width:1123px;height:794px;background:#fff;color:#1D1A3A;font-family:Georgia,"Times New Roman",serif;box-sizing:border-box;padding:22px}
+  .cert .f1{height:100%;border:3px solid #221C5C;padding:6px;box-sizing:border-box}
+  .cert .f2{position:relative;height:100%;border:1.5px solid #C79A2E;box-sizing:border-box;padding:26px 40px 24px;display:flex;flex-direction:column;
+    background:radial-gradient(ellipse at center,rgba(58,49,146,.035) 0%,rgba(255,255,255,0) 70%)}
+  .cert .corner{position:absolute;width:26px;height:26px;border-color:#C79A2E;border-style:solid}
+  .cert .c1{top:6px;left:6px;border-width:3px 0 0 3px}.cert .c2{top:6px;right:6px;border-width:3px 3px 0 0}
+  .cert .c3{bottom:6px;left:6px;border-width:0 0 3px 3px}.cert .c4{bottom:6px;right:6px;border-width:0 3px 3px 0}
+  .cert .head{display:flex;align-items:center;justify-content:center;gap:22px;padding-bottom:12px;border-bottom:1px solid #E3D6AE}
+  .cert .head img{width:82px;height:92px;object-fit:cover;border-radius:6px}
+  .cert .head .t{text-align:center}
+  .cert .org{font-family:system-ui,Arial,sans-serif;font-size:13px;letter-spacing:.18em;font-weight:700;color:#8C6B17}
+  .cert h3{margin:4px 0 2px;font-size:28px;letter-spacing:.04em;color:#221C5C}
+  .cert .sub{font-size:17px;font-style:italic;color:#5A5480}
+  .cert .body{flex:1;display:grid;grid-template-columns:38% 1fr;gap:30px;padding-top:16px;min-height:0}
+  .cert .letter{font-size:18px;line-height:1.7;text-align:left;padding-top:6px}
+  .cert .letter p{margin:0 0 16px}
+  .cert table{width:100%;border-collapse:collapse;font-family:system-ui,Arial,sans-serif;font-size:14px}
+  .cert th{background:#221C5C;color:#fff;font-weight:600;padding:7px 8px;font-size:12.5px}
+  .cert td{border-bottom:1px solid #ECE8F6;padding:7.5px 8px;text-align:center}
+  .cert td.q{text-align:left;color:#25213F}
+  .cert tr:nth-child(even) td{background:#F8F7FC}
+  .cert .tick{display:inline-block;text-align:center;width:19px;height:19px;line-height:17px;vertical-align:middle;border:1.5px solid #B9B4D6;border-radius:3px;font-size:12px;font-weight:800;line-height:1}
+  .cert .tick.on{color:#fff;border-color:transparent}
+  .cert .tick.v1{background:#A8322B}.cert .tick.v2{background:#E8A13A}.cert .tick.v3{background:#62B27F}.cert .tick.v4{background:#1E7A4C}
+  .cert .cmt{margin-top:10px;font-family:system-ui,Arial,sans-serif;font-size:13px;color:#3B3760;background:#F8F7FC;border-left:3px solid #C79A2E;padding:6px 8px;max-height:46px;overflow:hidden}
+  .cert .foot{display:flex;justify-content:space-between;align-items:flex-end;padding-top:10px}
+  .cert .meta{font-family:system-ui,Arial,sans-serif;font-size:12px;color:#5A5480;line-height:1.6}
+  .cert .meta b{color:#221C5C}
+  .cert .sign{text-align:center;min-width:240px}
+  .cert .sign .line{border-top:1.5px solid #221C5C;margin:30px 0 6px}
+  .cert .sign b{font-size:17px;color:#221C5C;letter-spacing:.03em}
+  .cert .sign small{display:block;font-family:system-ui,Arial,sans-serif;font-size:11px;color:#8C6B17;letter-spacing:.12em;margin-top:2px}
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    body.printing > *{display:none!important}
+    body.printing #certHost{display:block!important;position:static}
+  }
 </style>
 </head>
 <body>
@@ -89,12 +151,18 @@
   <p class="welcome">İşçi Yemekhanesi</p>
   <h1>Memnuniyet Anketine<br><span>Hoş Geldiniz</span></h1>
   <div class="gold" aria-hidden="true"></div>
-  <div class="tags"><span class="tag">🔒 Anonim</span><span class="tag">10 soru</span><span class="tag">≈ 1 dakika</span></div>
+  <div class="tags"><span class="tag">🔒 Anonim</span><span class="tag">10 soru</span><span class="tag">≈ 1 dakika</span><span class="tag" id="tagDate">📅</span></div>
 </header>
 
 <main class="wrap">
   <!-- Giriş -->
   <section id="s-intro" class="card">
+    <div class="datebar"><span>📅 <b id="today"></b></span><span id="nowtime" style="font-variant-numeric:tabular-nums"></span></div>
+    <div class="cd" id="cd">
+      <div class="lab" id="cdLab">Anketin kapanmasına kalan süre</div>
+      <div class="boxes"><div><b id="cdD">0</b><span>Gün</span></div><div><b id="cdH">00</b><span>Saat</span></div><div><b id="cdM">00</b><span>Dakika</span></div><div><b id="cdS">00</b><span>Saniye</span></div></div>
+      <div class="end" id="cdEnd"></div>
+    </div>
     <p style="margin:0 0 6px;font-weight:700;color:var(--brand)">Değerli çalışma arkadaşımız,</p>
     <p style="margin:0 0 14px">Yemek hizmetini birlikte iyileştirmek için görüşünüz çok değerli. Her soruya <b>Kötü, Orta, İyi</b> veya <b>Çok İyi</b> olarak puan vermeniz yeterli.</p>
     <div class="privacy">
@@ -118,29 +186,34 @@
       <div class="hint">Lütfen ad, soyad veya kimliğinizi belli edecek bilgi yazmayın.</div>
     </div>
     <button class="btn" id="gonder">Anketi Gönder</button>
+    <div class="mini-cd" id="miniCd"></div>
     <div class="err" id="err" role="alert"></div>
   </section>
 
-  <!-- Teşekkür -->
-  <section id="s-done" class="card center hidden">
-    <div class="big-ic" style="background:#E6F3EC">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <!-- Teşekkür + belge -->
+  <section id="s-done" class="card hidden">
+    <div class="thanks-h">
+      <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div><h2 id="doneTitle">Teşekkür ederiz!</h2><p id="doneSub">Cevaplarınız anonim olarak kaydedildi.</p></div>
     </div>
-    <h2 style="margin:0 0 8px">Teşekkür ederiz!</h2>
-    <p style="margin:0;color:var(--muted)">Cevaplarınız anonim olarak kaydedildi. Görüşleriniz yemek hizmetinin iyileştirilmesinde kullanılacak.</p>
+    <div id="receiptArea">
+      <div class="preview" id="preview"></div>
+      <button class="btn gold" id="pdfBtn">📄 Belgemi PDF olarak indir</button>
+      <div class="note">Bu linki daha sonra aynı telefondan açtığınızda belgenizi tekrar görebilir ve indirebilirsiniz.</div>
+    </div>
+    <p id="noReceipt" class="hidden" style="margin:0;color:var(--muted)">Her telefondan yalnızca bir kez katılım yapılabilir. Katkınız için teşekkür ederiz.</p>
   </section>
 
-  <!-- Daha önce katılmış -->
-  <section id="s-already" class="card center hidden">
-    <div class="big-ic" style="background:#EEF2F1">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1B5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-    </div>
-    <h2 style="margin:0 0 8px">Bu ankete zaten katıldınız</h2>
-    <p style="margin:0;color:var(--muted)">Her telefondan yalnızca bir kez katılım yapılabilir. Katkınız için teşekkür ederiz.</p>
+  <!-- Süre doldu -->
+  <section id="s-closed" class="card center hidden">
+    <h2 style="margin:6px 0 8px">Anket sona erdi</h2>
+    <p style="margin:0;color:var(--muted)">Katılım süresi doldu. İlginiz için teşekkür ederiz.</p>
   </section>
 
   <footer>Bu anket anonimdir · Cevaplar yalnızca toplu olarak değerlendirilir</footer>
 </main>
+
+<div id="certHost"></div>
 
 <script>
 (function(){
@@ -168,8 +241,86 @@
   if (!device || !/^[A-Za-z0-9-]{16,64}$/.test(device)) { device = newId(); }
   store(KEY_ID, device);
 
-  function show(id){ ['s-intro','s-form','s-done','s-already'].forEach(s => $(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
-  if (load(KEY_DONE) === '1') show('s-already');
+  function show(id){ ['s-intro','s-form','s-done','s-closed'].forEach(s => $(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
+  /* ---- Tarih ve geri sayım ---- */
+  const TR_DATE = {day:'numeric', month:'long', year:'numeric'};
+  const now0 = new Date();
+  $('today').textContent = now0.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'});
+  $('tagDate').textContent = '📅 ' + now0.toLocaleDateString('tr-TR', TR_DATE);
+  const END = C.BITIS ? new Date(C.BITIS) : null;
+  if (END) $('cdEnd').textContent = 'Son katılım: ' + END.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'}) + ', ' + END.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'});
+  const pad = n => String(n).padStart(2,'0');
+  let closed = false;
+  function tick(){
+    const n = new Date();
+    $('nowtime').textContent = '🕒 ' + n.toLocaleTimeString('tr-TR');
+    if (!END) { $('cd').classList.add('hidden'); return; }
+    let ms = END - n;
+    if (ms <= 0) {
+      ms = 0;
+      if (!closed) { closed = true; $('cd').classList.add('closed'); $('cdLab').textContent = 'Anket süresi doldu'; $('baslat').disabled = true; $('baslat').textContent = 'Anket kapandı'; $('gonder').disabled = true; }
+    }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4), sec = Math.floor(ms%6e4/1e3);
+    $('cdD').textContent = d; $('cdH').textContent = pad(h); $('cdM').textContent = pad(m); $('cdS').textContent = pad(sec);
+    $('miniCd').textContent = closed ? 'Anket süresi doldu.' : '⏳ Kapanışa kalan: ' + (d ? d+' gün ' : '') + pad(h)+':'+pad(m)+':'+pad(sec);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- Katılım belgesi (yalnızca bu telefonda saklanır) ---- */
+  const KEY_RCPT = 'ya_receipt';
+  function saveReceipt(r){ try{ localStorage.setItem(KEY_RCPT, JSON.stringify(r)); }catch(e){} }
+  function loadReceipt(){ try{ const r = JSON.parse(localStorage.getItem(KEY_RCPT)||'null'); return r && Array.isArray(r.answers) ? r : null; }catch(e){ return null; } }
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function certHTML(r){
+    const dt = new Date(r.ts);
+    const tarih = dt.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'}) + ', saat ' + dt.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'});
+    const rows = C.SORULAR.map((q,i) => '<tr><td class="q">'+(i+1)+'. '+esc(q)+'</td>' + [1,2,3,4].map(v => '<td><span class="tick'+(r.answers[i]===v?' on v'+v:'')+'">'+(r.answers[i]===v?'✓':'')+'</span></td>').join('') + '</tr>').join('');
+    return '<div class="cert"><div class="f1"><div class="f2">' +
+      '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>' +
+      '<div class="head"><img src="arma.jpg" alt=""><div class="t"><div class="org">'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</div><h3>'+esc(C.BASLIK.toLocaleUpperCase('tr-TR'))+'</h3><div class="sub">Katılım ve Teşekkür Belgesi</div></div><img src="arma.jpg" alt="" style="visibility:hidden"></div>' +
+      '<div class="body"><div class="letter"><p><b>Değerli Çalışma Arkadaşımız,</b></p>' +
+        '<p>İşçi Yemekhanesi Memnuniyet Anketi’ne gösterdiğiniz ilgi ve paylaştığınız değerli görüşler için teşekkür ederim.</p>' +
+        '<p>Görüşleriniz, yemek hizmetinin kalitesinin artırılması amacıyla titizlikle değerlendirilecek ve iyileştirme çalışmalarına yön verecektir.</p>' +
+        '<p>Katkılarınızdan dolayı teşekkür eder, çalışmalarınızda başarılar dilerim.</p></div>' +
+        '<div><table><thead><tr><th style="text-align:left">Değerlendirme konusu</th>' + C.SECENEKLER.map(o => '<th>'+esc(o)+'</th>').join('') + '</tr></thead><tbody>'+rows+'</tbody></table>' +
+        (r.comment ? '<div class="cmt"><b>Görüşünüz:</b> '+esc(r.comment)+'</div>' : '') + '</div></div>' +
+      '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarih)+'</b><br>Bu belge anonimdir; kimlik bilgisi içermez ve yalnızca katılımcının cihazında oluşturulur.</div>' +
+        '<div class="sign"><div class="line"></div><b>'+esc(C.IMZA_UNVAN || 'Fabrika Komutanı')+'</b><small>'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</small></div></div>' +
+      '</div></div></div>';
+  }
+  function fitPreview(){
+    const pv = $('preview'), c = pv.querySelector('.cert'); if (!c) return;
+    const k = pv.clientWidth / 1123; c.style.transform = 'scale('+k+')'; pv.style.height = (794*k)+'px';
+  }
+  window.addEventListener('resize', fitPreview);
+  function showReceipt(r, fresh){
+    $('doneTitle').textContent = fresh ? 'Teşekkür ederiz!' : 'Ankete katıldınız';
+    $('doneSub').textContent = fresh ? 'Cevaplarınız anonim olarak kaydedildi.' : 'Her telefondan yalnızca bir kez katılım yapılabilir.';
+    if (r) {
+      $('preview').innerHTML = certHTML(r); $('certHost').innerHTML = certHTML(r);
+      $('receiptArea').classList.remove('hidden'); $('noReceipt').classList.add('hidden');
+    } else { $('receiptArea').classList.add('hidden'); $('noReceipt').classList.remove('hidden'); }
+    show('s-done'); requestAnimationFrame(fitPreview);
+  }
+  function loadScript(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+  $('pdfBtn').addEventListener('click', async () => {
+    const btn = $('pdfBtn'), old = btn.textContent; btn.disabled = true; btn.textContent = 'PDF hazırlanıyor…';
+    try {
+      if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      const el = $('certHost').querySelector('.cert');
+      const canvas = await html2canvas(el, {scale:2, backgroundColor:'#ffffff', useCORS:true});
+      const pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 297, 210);
+      pdf.save('Yemekhane-Anketi-Tesekkur-Belgesi.pdf');
+    } catch (e) {
+      document.body.classList.add('printing'); window.print(); setTimeout(() => document.body.classList.remove('printing'), 500);
+    } finally { btn.disabled = false; btn.textContent = old; }
+  });
+
+  if (load(KEY_DONE) === '1') showReceipt(loadReceipt(), false);
+  else if (END && new Date() >= END) show('s-closed');
 
   /* ---- Sorular ---- */
   const answers = new Array(N).fill(0);
@@ -226,8 +377,12 @@
         const r = await fetch(C.SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
         res = await r.json();
       }
-      if (res.ok) { if (!demo) store(KEY_DONE,'1'); show('s-done'); return; }
-      if (res.error === 'already') { store(KEY_DONE,'1'); show('s-already'); return; }
+      if (res.ok) {
+        const rc = { answers: answers.slice(), comment: payload.comment, ts: Date.now() };
+        if (!demo) { store(KEY_DONE,'1'); saveReceipt(rc); }
+        showReceipt(rc, true); return;
+      }
+      if (res.error === 'already') { store(KEY_DONE,'1'); showReceipt(loadReceipt(), false); return; }
       throw new Error(res.error || 'hata');
     } catch (e) {
       $('err').textContent = 'Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.';
