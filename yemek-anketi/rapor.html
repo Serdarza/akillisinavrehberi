@@ -172,7 +172,7 @@
     const rows = [];
     for (let k=0;k<146;k++){
       const day = new Date(2026,11,10+Math.floor(rnd()*5)).toISOString().slice(0,10);
-      rows.push({d:day, a: bias.map(b => Math.max(1,Math.min(4,Math.round(b + (rnd()-.5)*2.4))))});
+      rows.push({d:day+' '+String(7+Math.floor(rnd()*14)).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0'), a: bias.map(b => Math.max(1,Math.min(4,Math.round(b + (rnd()-.5)*2.4))))});
     }
     const comments = ['Menüler çok sık tekrar ediyor, haftada iki kez aynı yemek geliyor.','Öğle arasında sıra çok uzun, yemeğe 15 dakika kalıyor.','Yemekler soğuk geliyor, özellikle çorba.','Personel ilgili ve güler yüzlü, teşekkürler.','Salata bar eklenirse çok iyi olur.','Et yemeklerinin porsiyonu az.','Temizlik gayet iyi.','Diyet menü seçeneği olsun.','Tatlı daha sık çıkabilir.','Gece vardiyasında yemek çeşidi çok az.'];
     return {ok:true, rows, comments};
@@ -193,10 +193,10 @@
     const all = tot[1]+tot[2]+tot[3]+tot[4];
     const avg = all ? (tot[1]+2*tot[2]+3*tot[3]+4*tot[4])/all : 0;
     const score = all ? (avg-1)/3*100 : 0;
-    const days = {}; rows.forEach(r => { days[r.d] = (days[r.d]||0)+1; });
+    const days = {}, hours = {}; rows.forEach(r => { const g = r.d.slice(0,10); days[g] = (days[g]||0)+1; const h = parseInt(r.d.slice(11,13),10); if (!isNaN(h)) hours[h] = (hours[h]||0)+1; });
     const dates = rows.map(r => r.d).sort();
     return {n, qs, tot, all, avg, score, pos:pct(tot[3]+tot[4],all), neg:pct(tot[1]+tot[2],all),
-      days, first: dates[0], last: dates[dates.length-1], comments: d.comments||[]};
+      days, hours, first: dates[0], last: dates[dates.length-1], comments: d.comments||[]};
   }
   const level = sc => sc < 25 ? 1 : sc < 50 ? 2 : sc < 75 ? 3 : 4;
 
@@ -220,7 +220,7 @@
     return '<div class="legend">' + [1,2,3,4].map(v =>
       '<span><span class="sw v'+v+'bg"></span>'+esc(LBL[v-1])+': <b>%'+f1(pct(c[v],m))+'</b> ('+f0(c[v])+')</span>').join('') + '</div>';
   }
-  const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.split('-'); return d+'.'+m+'.'+y; };
+  const fmtDate = s => { if(!s) return '–'; const [y,m,d] = s.slice(0,10).split('-'); return d+'.'+m+'.'+y + (s.length > 10 ? ' '+s.slice(11,16) : ''); };
 
   /* ---------------- Değerlendirme metni ---------------- */
   function evaluation(A){
@@ -292,6 +292,16 @@
            '<div class="dlab">'+dk.map(k => '<span>'+fmtDate(k).slice(0,5)+'</span>').join('')+'</div></div>';
     }
 
+    // Saatlik katılım
+    const hk = Object.keys(A.hours).map(Number).sort((a,b) => a-b);
+    if (hk.length){
+      const h0 = hk[0], h1 = hk[hk.length-1], hs = []; for (let h=h0; h<=h1; h++) hs.push(h);
+      const mx = Math.max.apply(null, hs.map(h => A.hours[h]||0));
+      const peak = hs.reduce((a,b) => (A.hours[b]||0) > (A.hours[a]||0) ? b : a, h0);
+      h += '<div class="card"><h2>Saatlere göre katılım <span class="n">· en yoğun saat '+String(peak).padStart(2,'0')+':00–'+String(peak+1).padStart(2,'0')+':00</span></h2><div class="days">'+hs.map(x => '<div style="height:'+((A.hours[x]||0)/mx*100)+'%" title="'+String(x).padStart(2,'0')+':00 – '+(A.hours[x]||0)+' kişi"><em>'+(A.hours[x]||'')+'</em></div>').join('')+'</div>' +
+           '<div class="dlab">'+hs.map(x => '<span>'+String(x).padStart(2,'0')+'</span>').join('')+'</div></div>';
+    }
+
     // Değerlendirme
     h += '<div class="card eval pb"><h2>📝 Genel değerlendirme</h2>'+evaluation(A)+'</div>';
 
@@ -314,7 +324,7 @@
       out += [q(x.t), ...[1,2,3,4].map(v => x.c[v]), ...[1,2,3,4].map(v => f1(pct(x.c[v],x.m))), f1(x.score), q(LEVELS[level(x.score)-1])].join(';')+'\n';
     });
     out += '\n'+q('Katılımcı')+';'+A.n+'\n'+q('Genel skor (%)')+';'+f1(A.score)+'\n\n';
-    out += [q('Gün'), ...Q.map((_,i) => q('S'+(i+1)))].join(';')+'\n';
+    out += [q('Tarih-Saat'), ...Q.map((_,i) => q('S'+(i+1)))].join(';')+'\n';
     DATA.rows.forEach(r => { out += [r.d, ...r.a].join(';')+'\n'; });
     if (DATA.comments && DATA.comments.length){ out += '\n'+q('Yorumlar')+'\n'; DATA.comments.forEach(c => out += q(c)+'\n'); }
     const blob = new Blob(['﻿'+out], {type:'text/csv;charset=utf-8'});
