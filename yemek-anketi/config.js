@@ -7,8 +7,8 @@ window.ANKET = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzMEpkgTD9hZccQR9vR8TghPB8OnshVYJfPRAjqDwwEdTyt77qAh_sQWGuYZVy3M7Vb/exec",
 
   // Sayfada görünen başlıklar
-  KURUM: "Fabrika Yemekhanesi",
-  BASLIK: "Yemek Hizmeti Memnuniyet Anketi",
+  KURUM: "2'nci Hava Bakım Fabrika Müdürlüğü",
+  BASLIK: "İşçi Yemekhanesi Memnuniyet Anketi",
 
   // Cevap seçenekleri (1 = en kötü, 4 = en iyi)
   SECENEKLER: ["Kötü", "Orta", "İyi", "Çok İyi"],
