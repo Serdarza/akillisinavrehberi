@@ -9,7 +9,7 @@
 <meta property="og:title" content="İşçi Yemekhanesi Memnuniyet Anketi">
 <meta property="og:image" content="https://serdarza.github.io/akillisinavrehberi/yemek-anketi/kapak.jpg">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Anonim · 10 soru · yaklaşık 1 dakika. Görüşünüz yemek hizmetini iyileştirmek için kullanılacak.">
+<meta property="og:description" content="Fasbat ve Esenyurt yemekhaneleri · Anonim · yaklaşık 2 dakika. Görüşünüz yemek hizmetini iyileştirmek için kullanılacak.">
 <script src="config.js"></script>
 <style>
   :root{
@@ -154,6 +154,44 @@
     body.printing > *{display:none!important}
     body.printing #certHost{display:block!important;position:static}
   }
+
+  /* Yerleşke seçimi */
+  .camp-lab{font-weight:800;font-size:15px;color:var(--brand);margin:16px 0 8px}
+  .camps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .camp{appearance:none;font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 10px 14px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);transition:all .15s}
+  .camp .ic{width:44px;height:44px;border-radius:12px;background:#F0EEFA;display:grid;place-items:center;color:var(--brand2)}
+  .camp b{font-size:16px;letter-spacing:.02em}
+  .camp small{font-size:12px;color:var(--muted)}
+  .camp[aria-checked="true"]{border-color:var(--brand2);background:#F0EEFA;box-shadow:0 4px 14px rgba(58,49,146,.18)}
+  .camp[aria-checked="true"] .ic{background:var(--brand2);color:#fff}
+  .camp-warn{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .campbar{display:flex;justify-content:space-between;align-items:center;background:var(--brand);color:#fff;border-radius:12px;padding:10px 14px;margin:4px 0 12px}
+  .campbar b{color:#E9CF7A;letter-spacing:.04em}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}
+  .sec-h .no{flex:none;width:28px;height:28px;border-radius:8px;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .sec-h div b{display:block;font-size:16px;color:var(--brand)} .sec-h div span{font-size:12.5px;color:var(--muted)}
+  .yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .yn .opt{min-height:52px;flex-direction:row;justify-content:center;font-size:15px}
+  .yn .opt[data-v="1"] .dot{color:var(--l4)} .yn .opt[data-v="0"] .dot{color:var(--l1)}
+  .yn .opt[data-v="1"][aria-checked="true"]{background:var(--l4)} .yn .opt[data-v="0"][aria-checked="true"]{background:var(--l1)}
+  .food .opt[data-v="1"] .dot{color:var(--l4)} .food .opt[data-v="0"] .dot{color:#7A7690}
+  .food .opt[data-v="1"][aria-checked="true"]{background:var(--l4)} .food .opt[data-v="0"][aria-checked="true"]{background:#6B6785}
+  .q.food{padding:12px 14px}
+  .food-top{display:flex;align-items:center;gap:10px}
+  .food-top .qt{flex:1;margin:0;font-size:16px}
+  .food-top .yn{width:210px;flex:none}
+  .food-top .yn .opt{min-height:42px;font-size:13.5px;padding:6px 4px}
+  .fname{margin-top:10px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+  .fname:focus{outline:none;border-color:var(--brand2)}
+  @media (max-width:380px){ .food-top{flex-direction:column;align-items:stretch} .food-top .yn{width:100%} }
+  .cert .two{flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:22px;padding-top:14px;min-height:0}
+  .cert .two table{font-size:15px} .cert .two td{padding:10px 8px} .cert .two th{padding:8px 8px;font-size:13px}
+  .cert .two .tick{width:21px;height:21px;line-height:19px;font-size:13px}
+  .cert .tick.ev{background:#1E7A4C}.cert .tick.ha{background:#A8322B}.cert .tick.is{background:#1E7A4C}.cert .tick.ist{background:#6B6785}
+  .cert td.nm{text-align:left;font-style:italic;color:#3B3760;font-size:13.5px}
+  .cert .cmt2{margin-top:14px;font-family:system-ui,Arial,sans-serif;font-size:14px;color:#3B3760;background:#F8F7FC;border-left:3px solid #C79A2E;padding:10px 12px;max-height:150px;overflow:hidden;line-height:1.5}
+  .cert .camp-c{display:inline-block;margin-top:4px;font-family:system-ui,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;color:#fff;background:#221C5C;border-radius:99px;padding:3px 12px}
 </style>
 </head>
 <body>
@@ -164,7 +202,7 @@
   <p class="welcome">İşçi Yemekhanesi</p>
   <h1>Memnuniyet Anketine<br><span>Hoş Geldiniz</span></h1>
   <div class="gold" aria-hidden="true"></div>
-  <div class="tags"><span class="tag">🔒 Anonim</span><span class="tag">10 soru</span><span class="tag">≈ 1 dakika</span><span class="tag" id="tagDate">📅</span></div>
+  <div class="tags"><span class="tag">🔒 Anonim</span><span class="tag">3 bölüm</span><span class="tag">≈ 2 dakika</span><span class="tag" id="tagDate">📅</span></div>
 </header>
 
 <main class="wrap">
@@ -177,25 +215,32 @@
       <div class="end" id="cdEnd"></div>
     </div>
     <p style="margin:0 0 6px;font-weight:700;color:var(--brand)">Değerli çalışma arkadaşımız,</p>
-    <p style="margin:0 0 14px">Yemek hizmetini birlikte iyileştirmek için görüşünüz çok değerli. Her soruya <b>Kötü, Orta, İyi</b> veya <b>Çok İyi</b> olarak puan vermeniz yeterli.</p>
+    <p style="margin:0 0 4px">Yemek hizmetini birlikte iyileştirmek için görüşünüz çok değerli. Anket üç bölümden oluşur: <b>memnuniyet soruları</b>, <b>yemek tercihleri</b> ve <b>belirtmek istediğiniz husus</b>.</p>
+    <div class="camp-lab">Yemek yediğiniz yemekhaneyi seçin</div>
+    <div class="camps" id="camps" role="radiogroup" aria-label="Yemekhane seçimi"></div>
+    <div class="camp-warn">Her telefondan yalnızca <b>bir</b> yemekhane için, bir kez katılım yapılabilir.</div>
+    <div style="height:14px"></div>
     <div class="privacy">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A3192" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
       <div><b>Kimliğiniz kaydedilmez.</b> Ad, soyad, telefon numarası veya sicil bilgisi sorulmaz ve toplanmaz. Her telefondan yalnızca bir kez katılım yapılabilir.</div>
     </div>
-    <button class="btn" id="baslat" style="margin-top:18px">Ankete Başla</button>
+    <button class="btn" id="baslat" style="margin-top:18px" disabled>Önce yemekhanenizi seçin</button>
   </section>
 
   <!-- Sorular -->
   <section id="s-form" class="hidden">
     <div class="progress">
       <div class="pbar"><i id="pfill"></i></div>
-      <div class="ptext"><span id="ptxt">0 / 10 cevaplandı</span><span>Anonim</span></div>
+      <div class="ptext"><span id="ptxt">0 cevaplandı</span><span>Anonim</span></div>
     </div>
+    <div class="campbar"><span>Yemekhane: <b id="campName"></b></span><button type="button" id="campChange" style="appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer">Değiştir</button></div>
+    <div class="sec-h"><span class="no">1</span><div><b>Memnuniyet Soruları</b><span>Her soru için Evet veya Hayır seçin.</span></div></div>
     <div id="qs"></div>
+    <div class="sec-h"><span class="no">2</span><div><b>Yemek Grubu Tercihleri</b><span>İsterim derseniz istediğiniz yemeğin adını yazabilirsiniz.</span></div></div>
+    <div id="foods"></div>
+    <div class="sec-h"><span class="no">3</span><div><b>Belirtmek İstediğiniz Husus</b><span>İsteğe bağlı.</span></div></div>
     <div class="q">
-      <div class="qn">GÖRÜŞ VE ÖNERİ · İSTEĞE BAĞLI</div>
-      <div class="qt">Eklemek istediğiniz bir şey var mı?</div>
-      <textarea id="yorum" maxlength="1000" placeholder="Örn: Pazartesi menüleri daha çeşitli olabilir…"></textarea>
+      <textarea id="yorum" maxlength="1500" placeholder="Görüş, öneri veya şikâyetinizi buraya yazabilirsiniz…"></textarea>
       <div class="hint">Lütfen ad, soyad veya kimliğinizi belli edecek bilgi yazmayın.</div>
     </div>
     <button class="btn" id="gonder">Anketi Gönder</button>
@@ -237,7 +282,7 @@
   const C = window.ANKET;
   const $ = id => document.getElementById(id);
   const N = C.SORULAR.length;
-  const KEY_ID = 'ya_device', KEY_DONE = 'ya_done';
+  const KEY_ID = 'ya_device', KEY_DONE = 'ya_done_v2';
   const demo = !C.SCRIPT_URL;
   if (demo) $('demo').classList.remove('hidden');
 
@@ -284,21 +329,22 @@
   tick(); setInterval(tick, 1000);
 
   /* ---- Katılım belgesi (yalnızca bu telefonda saklanır) ---- */
-  const KEY_RCPT = 'ya_receipt';
+  const KEY_RCPT = 'ya_receipt_v2';
   function saveReceipt(r){ try{ localStorage.setItem(KEY_RCPT, JSON.stringify(r)); }catch(e){} }
-  function loadReceipt(){ try{ const r = JSON.parse(localStorage.getItem(KEY_RCPT)||'null'); return r && Array.isArray(r.answers) ? r : null; }catch(e){ return null; } }
+  function loadReceipt(){ try{ const r = JSON.parse(localStorage.getItem(KEY_RCPT)||'null'); return r && Array.isArray(r.yn) ? r : null; }catch(e){ return null; } }
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function head(sub){
+  const campAd = k => (C.YERLESKELER.find(y => y.kod === k) || {ad:k}).ad;
+  function head(sub, camp){
     return '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>' +
-      '<div class="head"><img src="arma.jpg" alt=""><div class="t"><div class="org">'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</div><h3>'+esc(C.BASLIK.toLocaleUpperCase('tr-TR'))+'</h3><div class="sub">'+sub+'</div></div><img src="arma.jpg" alt="" style="visibility:hidden"></div>';
+      '<div class="head"><img src="arma.jpg" alt=""><div class="t"><div class="org">'+esc(C.KURUM.toLocaleUpperCase('tr-TR'))+'</div><h3>'+esc(C.BASLIK.toLocaleUpperCase('tr-TR'))+'</h3><div class="sub">'+sub+'</div>'+(camp ? '<span class="camp-c">'+esc(campAd(camp).toLocaleUpperCase('tr-TR'))+'</span>' : '')+'</div><img src="arma.jpg" alt="" style="visibility:hidden"></div>';
   }
   function tarihOf(r){ const dt = new Date(r.ts); return dt.toLocaleDateString('tr-TR', {...TR_DATE, weekday:'long'}) + ', saat ' + dt.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}); }
   function thanksHTML(r){
-    return '<div class="cert"><div class="f1"><div class="f2">' + head('Teşekkür Belgesi') +
+    return '<div class="cert"><div class="f1"><div class="f2">' + head('Teşekkür Belgesi', r.campus) +
       '<div class="tbody"><div class="ty">TEŞEKKÜR</div>' +
         '<p class="hi">Değerli Çalışma Arkadaşımız,</p>' +
-        '<p>İşçi Yemekhanesi Memnuniyet Anketi’ne gösterdiğiniz ilgi ve paylaştığınız değerli görüşler için teşekkür ederim. ' +
+        '<p>'+esc(campAd(r.campus))+' Memnuniyet Anketi’ne gösterdiğiniz ilgi ve paylaştığınız değerli görüşler için teşekkür ederim. ' +
         'Görüşleriniz, yemek hizmetinin kalitesinin artırılması amacıyla titizlikle değerlendirilecek ve iyileştirme çalışmalarına yön verecektir.</p>' +
         '<p>Katkılarınızdan dolayı teşekkür eder, çalışmalarınızda başarılar dilerim.</p></div>' +
       '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarihOf(r))+'</b><br>Bu belge anonimdir; kimlik bilgisi içermez.</div>' +
@@ -306,10 +352,13 @@
       '</div></div></div>';
   }
   function formHTML(r){
-    const rows = C.SORULAR.map((q,i) => '<tr><td class="q">'+(i+1)+'. '+esc(q)+'</td>' + [1,2,3,4].map(v => '<td><span class="tick'+(r.answers[i]===v?' on v'+v:'')+'">'+(r.answers[i]===v?'✓':'')+'</span></td>').join('') + '</tr>').join('');
-    return '<div class="cert form"><div class="f1"><div class="f2">' + head('Katılımcı Anket Formu') +
-      '<div class="fbody"><table><thead><tr><th style="text-align:left">Değerlendirme konusu</th>' + C.SECENEKLER.map(o => '<th>'+esc(o)+'</th>').join('') + '</tr></thead><tbody>'+rows+'</tbody></table>' +
-        '<div class="cmt"><b>Görüş ve öneri:</b> '+(r.comment ? esc(r.comment) : '<i style="color:#8A86A8">Belirtilmedi</i>')+'</div></div>' +
+    const t = (on, cls) => '<span class="tick'+(on?' on '+cls:'')+'">'+(on?'✓':'')+'</span>';
+    const q1 = C.SORULAR.map((q,i) => '<tr><td class="q">'+(i+1)+'. '+esc(q)+'</td><td>'+t(r.yn[i]===1,'ev')+'</td><td>'+t(r.yn[i]===0,'ha')+'</td></tr>').join('');
+    const q2 = C.GRUPLAR.map((g,i) => '<tr><td class="q">'+esc(g)+'</td><td>'+t(r.food[i]===0,'ist')+'</td><td>'+t(r.food[i]===1,'is')+'</td><td class="nm">'+(r.food[i]===1 && r.foodNames[i] ? esc(r.foodNames[i]) : '')+'</td></tr>').join('');
+    return '<div class="cert form"><div class="f1"><div class="f2">' + head('Katılımcı Anket Formu', r.campus) +
+      '<div class="two"><div><table><thead><tr><th style="text-align:left">Memnuniyet Soruları</th><th>Evet</th><th>Hayır</th></tr></thead><tbody>'+q1+'</tbody></table>' +
+        '<div class="cmt2"><b>Belirtmek İstediğiniz Husus:</b> '+(r.comment ? esc(r.comment) : '<i style="color:#8A86A8">Belirtilmedi</i>')+'</div></div>' +
+        '<div><table><thead><tr><th style="text-align:left">Yemek Grubu</th><th>İstemem</th><th>İsterim</th><th style="text-align:left">İstediğiniz Yemeğin Adı</th></tr></thead><tbody>'+q2+'</tbody></table></div></div>' +
       '<div class="foot"><div class="meta">Katılım tarihi: <b>'+esc(tarihOf(r))+'</b></div>' +
         '<div class="meta" style="text-align:right">Bu form anonimdir; kimlik bilgisi içermez<br>ve yalnızca katılımcının cihazında oluşturulur.</div></div>' +
       '</div></div></div>';
@@ -323,7 +372,7 @@
   window.addEventListener('resize', fitPreview);
   function showReceipt(r, fresh){
     $('doneTitle').textContent = fresh ? 'Teşekkür ederiz!' : 'Ankete katıldınız';
-    $('doneSub').textContent = fresh ? 'Cevaplarınız anonim olarak kaydedildi.' : 'Her telefondan yalnızca bir kez katılım yapılabilir.';
+    $('doneSub').textContent = fresh ? 'Cevaplarınız anonim olarak kaydedildi.' : 'Her telefondan yalnızca bir kez katılım yapılabilir.' + (r ? ' (' + campAd(r.campus) + ')' : '');
     if (r) {
       $('pvThanks').innerHTML = thanksHTML(r); $('pvForm').innerHTML = formHTML(r);
       $('certHost').innerHTML = '<div id="hostThanks">'+thanksHTML(r)+'</div><div id="hostForm">'+formHTML(r)+'</div>';
@@ -353,54 +402,80 @@
   if (load(KEY_DONE) === '1') showReceipt(loadReceipt(), false);
   else if (END && new Date() >= END) show('s-closed');
 
-  /* ---- Sorular ---- */
-  const answers = new Array(N).fill(0);
-  const qs = $('qs');
-  C.SORULAR.forEach((t,i) => {
-    const q = document.createElement('div');
-    q.className = 'q'; q.id = 'q'+i;
-    q.innerHTML = '<div class="qn">SORU '+(i+1)+' / '+N+'</div><div class="qt"></div><div class="opts" role="radiogroup"></div>';
-    q.querySelector('.qt').textContent = t;
-    q.querySelector('.opts').setAttribute('aria-label', t);
-    C.SECENEKLER.forEach((lab,j) => {
-      const b = document.createElement('button');
-      b.type='button'; b.className='opt'; b.dataset.v = j+1;
-      b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
-      b.innerHTML = '<span class="dot"></span><span></span>';
-      b.lastChild.textContent = lab;
-      b.addEventListener('click', () => pick(i, j+1, q));
-      q.querySelector('.opts').appendChild(b);
+  /* ---- Yerleşke seçimi ---- */
+  let campus = '';
+  const campIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>';
+  C.YERLESKELER.forEach(y => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'camp'; b.dataset.k = y.kod;
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+    b.innerHTML = '<span class="ic">'+campIcon+'</span><b></b><small>Yemekhanesi</small>';
+    b.querySelector('b').textContent = y.kod;
+    b.addEventListener('click', () => {
+      campus = y.kod;
+      document.querySelectorAll('.camp').forEach(c => c.setAttribute('aria-checked', String(c === b)));
+      if (!closed) { $('baslat').disabled = false; $('baslat').textContent = y.kod.charAt(0) + y.kod.slice(1).toLocaleLowerCase('tr-TR') + ' Anketine Başla'; }
     });
-    qs.appendChild(q);
+    $('camps').appendChild(b);
   });
+  $('campChange').addEventListener('click', () => show('s-intro'));
 
-  function pick(i, v, q){
-    answers[i] = v;
-    q.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === v)));
-    q.classList.add('done'); q.classList.remove('miss');
-    progress();
-    const next = $('q'+(i+1));
-    if (next && !answers[i+1]) setTimeout(() => next.scrollIntoView({behavior:'smooth', block:'center'}), 180);
+  /* ---- Sorular ---- */
+  const G = C.GRUPLAR.length;
+  const yn = new Array(N).fill(-1), food = new Array(G).fill(-1);
+  const TOTAL = N + G;
+  function opt2(labels, vals, onPick){
+    const box = document.createElement('div'); box.className = 'yn'; box.setAttribute('role','radiogroup');
+    labels.forEach((lab, j) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.dataset.v = vals[j];
+      b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+      b.innerHTML = '<span class="dot"></span><span></span>'; b.lastChild.textContent = lab;
+      b.addEventListener('click', () => { box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-checked', String(x === b))); onPick(vals[j]); });
+      box.appendChild(b);
+    });
+    return box;
   }
+  C.SORULAR.forEach((t,i) => {
+    const q = document.createElement('div'); q.className = 'q'; q.id = 'q'+i;
+    q.innerHTML = '<div class="qn">SORU '+(i+1)+' / '+N+'</div><div class="qt"></div>';
+    q.querySelector('.qt').textContent = t;
+    q.appendChild(opt2(['Evet','Hayır'], [1,0], v => { yn[i] = v; q.classList.add('done'); q.classList.remove('miss'); progress();
+      const nx = $('q'+(i+1)) || $('f0'); if (nx && !nx.classList.contains('done')) setTimeout(() => nx.scrollIntoView({behavior:'smooth', block:'center'}), 180); }));
+    $('qs').appendChild(q);
+  });
+  C.GRUPLAR.forEach((g,i) => {
+    const q = document.createElement('div'); q.className = 'q food'; q.id = 'f'+i;
+    q.innerHTML = '<div class="food-top"><div class="qt"></div></div><input class="fname hidden" maxlength="80" autocomplete="off">';
+    q.querySelector('.qt').textContent = g;
+    const inp = q.querySelector('.fname'); inp.placeholder = g + ' için istediğiniz yemeğin adı (isteğe bağlı)';
+    q.querySelector('.food-top').appendChild(opt2(['İstemem','İsterim'], [0,1], v => {
+      food[i] = v; q.classList.add('done'); q.classList.remove('miss'); inp.classList.toggle('hidden', v !== 1); progress();
+    }));
+    $('foods').appendChild(q);
+  });
   function progress(){
-    const n = answers.filter(Boolean).length;
-    $('pfill').style.width = (n/N*100)+'%';
-    $('ptxt').textContent = n+' / '+N+' cevaplandı';
+    const n = yn.filter(v => v >= 0).length + food.filter(v => v >= 0).length;
+    $('pfill').style.width = (n/TOTAL*100)+'%';
+    $('ptxt').textContent = n+' / '+TOTAL+' cevaplandı';
   }
+  progress();
 
-  $('baslat').addEventListener('click', () => show('s-form'));
+  $('baslat').addEventListener('click', () => { if (!campus) return; $('campName').textContent = campAd(campus).toLocaleUpperCase('tr-TR'); show('s-form'); });
 
   $('gonder').addEventListener('click', async () => {
     $('err').textContent = '';
-    const miss = answers.findIndex(a => !a);
-    if (miss >= 0) {
-      answers.forEach((a,i) => { if(!a) $('q'+i).classList.add('miss'); });
-      $('err').textContent = 'Lütfen tüm soruları cevaplayın ('+answers.filter(a=>!a).length+' soru eksik).';
-      $('q'+miss).scrollIntoView({behavior:'smooth', block:'center'});
+    const missQ = yn.map((v,i) => v < 0 ? 'q'+i : null).filter(Boolean).concat(food.map((v,i) => v < 0 ? 'f'+i : null).filter(Boolean));
+    if (!campus) { show('s-intro'); return; }
+    if (missQ.length) {
+      missQ.forEach(id => $(id).classList.add('miss'));
+      $('err').textContent = 'Lütfen tüm soruları cevaplayın ('+missQ.length+' eksik).';
+      $(missQ[0]).scrollIntoView({behavior:'smooth', block:'center'});
       return;
     }
     const btn = $('gonder'); btn.disabled = true; btn.textContent = 'Gönderiliyor…';
-    const payload = { action:'submit', device, answers, comment: $('yorum').value.trim() };
+    const foodNames = C.GRUPLAR.map((g,i) => food[i] === 1 ? $('f'+i).querySelector('.fname').value.trim() : '');
+    const payload = { action:'submit', device, campus, yn: yn.slice(), food: food.slice(), foodNames, comment: $('yorum').value.trim() };
     try {
       let res;
       if (demo) { await new Promise(r => setTimeout(r, 600)); res = { ok:true }; }
@@ -409,7 +484,7 @@
         res = await r.json();
       }
       if (res.ok) {
-        const rc = { answers: answers.slice(), comment: payload.comment, ts: Date.now() };
+        const rc = { campus, yn: payload.yn, food: payload.food, foodNames, comment: payload.comment, ts: Date.now() };
         if (!demo) { store(KEY_DONE,'1'); saveReceipt(rc); }
         showReceipt(rc, true); return;
       }
