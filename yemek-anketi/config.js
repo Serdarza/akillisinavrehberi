@@ -11,7 +11,7 @@ window.ANKET = {
   BASLIK: "İşçi Yemekhanesi Memnuniyet Anketi",
 
   // Anketin kapanış tarihi-saati (Türkiye saati)
-  BITIS: "2026-12-22T23:59:00+03:00",
+  BITIS: "2026-12-23T23:59:00+03:00",
 
   // Teşekkür belgesinin sağ altındaki imza unvanı
   IMZA_UNVAN: "Fabrika Komutanı",
